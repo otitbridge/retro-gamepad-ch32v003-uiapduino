@@ -2,9 +2,11 @@
 
 UIAPduino V1.4を使って、ファミコン（1P・2P）、SNES（スーパーファミコン／SFC）、N64、Wiiクラシックの各コントローラーでiPhoneのDeltaを操作できます。各版のファームウェアはUSBゲームパッド専用です。コントローラーに合うBINを選び、基板に書き込みます。ファミコン版は公開準備中のプレビューです。
 
-**v2.1.0** はSFC・N64両方のビルド済みBINを同梱しています。各基板が固有のUSBシリアル番号を生成します。初回は基板のRESETを使用し、次回からはA＋B＋STARTを押したままMacへUSB接続して更新できます。[配布ZIP](https://github.com/otitbridge/snes-controller-uiapduino/releases/download/v2.1.0/uiap-gamepads-v2.1.0.zip)・[配線と初回導入](docs/getting-started.md)
+**SFC・N64版 v2.1.0** はSFC・N64両方のビルド済みBINを同梱しています。各基板が固有のUSBシリアル番号を生成します。初回は基板のRESETを使用し、次回からはA＋B＋STARTを押したままMacへUSB接続して更新できます。[配布ZIP](https://github.com/otitbridge/snes-controller-uiapduino/releases/download/v2.1.0/uiap-gamepads-v2.1.0.zip)・[配線と初回導入](docs/getting-started.md)
 
 **Wiiクラシック版 v2.2.0** は、Wii専用の初回導入・更新用BINを同梱しています。[Wii版の配布ZIP](https://github.com/otitbridge/snes-controller-uiapduino/releases/download/v2.2.0/uiap-wii-classic-wired-v2.2.0.zip)・[Wii版の配線と導入](docs/getting-started-wii.md)
+
+**ファミコン版 v2.3.0（プレビュー）** は、1P・2Pそれぞれの初回導入用・更新用BINを用意しています。初回は基板のRESETを使います。更新操作は1PがA＋B＋START、2PがA＋Bで、1Pの更新操作は実機確認待ちです。[ファミコン版の配線と導入](docs/getting-started-famicom.md)
 
 ## コントローラーの入力をブラウザで確認する
 
@@ -14,12 +16,17 @@ SFC版では赤いAを押して離すと、図で押下と解放を確認でき�
 
 Wiiクラシック版では、左右スティックと14入力を確認できます。[Wii入力テスト](https://otitbridge.github.io/snes-controller-uiapduino/wii/)・[Wii版の導入と更新](docs/getting-started-wii.md)
 
+ファミコン版の入力は、MacのUSBゲームパッド入力とiPhoneのDeltaで確認しました。ファミコン専用のブラウザテストページは未公開です。
+
 ## 実機で確認したこと
 
 - **v2.1.0の複数台接続**では、同じSFC版BINを書き込んだ2台とN64版1台をiPhoneが同時に検出し、DeltaでPlayer 1・2・3を独立して操作できました。[3台での検証記録](docs/validation.md)
 
 - **SNES／SFCの更新対応版**は公開入力テスターで動作確認済みです。従来のゲームパッド版では、Macで12入力すべての押下と解放を確認しました。iPhoneのDeltaでは、GBAタイトルで十字キーとA・Bが動作しました。SNESタイトルでのX・Y・L・R・SELECT・STARTの確認は保留です。[SNES版の検証記録](docs/development/gamepad-powera.md)
 - **N64の更新対応版**はiPhoneのDeltaで『マリオカート64』と『スマブラ』の実ゲームを確認しました。従来版では、iPhoneで14入力の押下・解放と、3Dスティックの浅い傾き・深い傾き・中央復帰を確認しました。DeltaのN64標準設定で『スマブラ』の攻撃、しゃがみ、Cボタン4方向でのジャンプ、STARTでの一時停止・再開を確認済みです。[N64版の検証記録](docs/development/n64-joybus.md)
+
+- **Wiiクラシック版**は、iPhoneのDeltaで『スマブラ』の操作と、Safariの公開入力テストでの動作を確認しました。A＋B＋「＋」による試験版への書き換えと通常版への書き戻しも確認済みです。[Wii版の検証記録](docs/development/wii-classic-probe.md)
+- **ファミコン版**は、1Pと2PにUIAPduinoを各1枚使い、同じiPhoneのDeltaでPlayer 1・Player 2を独立操作できました。2PのマイクはRetroArchでボタン入力として検出され、Nestopia UEでのゲーム内マイク動作は保留です。[ファミコン2Pの検証記録](docs/development/famicom-mic-probe.md)
 
 ## 旧版のSNES USBキーボード
 
