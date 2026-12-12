@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiiクラシックコントローラー入力テスト</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b35; background: #edf5f7; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 48rem); margin: 2rem auto; }
+h1 { font-size: clamp(1.45rem, 5vw, 2.25rem); margin: 0; }
+p { line-height: 1.6; }
+.status { background: white; border-radius: .75rem; padding: .75rem 1rem; overflow-wrap: anywhere; }
+.status p { margin: .2rem 0; }
+.pad { margin: 1rem 0; padding: 1rem clamp(.5rem, 4vw, 2.5rem); border: 1px solid #c6d1d5; border-radius: 2.5rem 2.5rem 4rem 4rem; background: linear-gradient(#fff, #e1e8eb); box-shadow: 0 .4rem 1rem #15374115; }
+.top, .face, .sticks { display: flex; justify-content: space-between; gap: .5rem; }
+.pair, .middle { display: flex; align-items: center; gap: .3rem; }
+.key { display: grid; place-items: center; min-width: 2em; min-height: 2em; padding: .15em; border: 1px solid #a0afb8; border-radius: .5em; background: #f8fbfc; font-weight: 700; font-size: clamp(.8rem, 3.5vw, 1.05rem); }
+.key.held { background: #08765e; color: white; border-color: #075344; }
+.face { align-items: center; margin: 1rem 0; }
+.cross { display: grid; grid-template-columns: repeat(3, auto); gap: .15rem; }
+.north { grid-column: 2; } .west { grid-column: 1; } .south { grid-column: 2; }
+.action .key { border-radius: 50%; }
+.sticks { justify-content: center; flex-wrap: wrap; gap: .5rem 2rem; }
+figure { margin: 0; text-align: center; font-size: .85rem; }
+.track { position: relative; margin: .3rem auto; width: 4.75rem; aspect-ratio: 1; border: 1px solid #72838e; border-radius: 50%; background: radial-gradient(circle, #f8fafb 0 25%, #cbd6dc 26% 100%); }
+.dot { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 1.2rem; aspect-ratio: 1; border-radius: 50%; background: #31596b; box-shadow: 0 0 0 2px white; }
+output { font-variant-numeric: tabular-nums; }
+button { padding: .55rem .85rem; border: 1px solid #8fa2ad; border-radius: .5rem; background: white; color: inherit; font: inherit; cursor: pointer; }
+a { color: #075b79; }
+</style>
+</head>
+<body>
+<main>
+<h1>Wiiクラシック 入力テスト</h1>
+<p>Wii Classic Wiredを接続し、物理Aを押して離してください。</p>
+<div class="status" role="status">
+  <strong id="status">接続待ち</strong>
+  <p id="device"></p>
+</div>
+<section class="pad" aria-label="コントローラー">
+  <div class="top">
+    <div class="pair"><span class="key" data-button="4" data-name="L">L</span><span class="key" data-button="6" data-name="ZL">ZL</span></div>
+    <div class="pair"><span class="key" data-button="7" data-name="ZR">ZR</span><span class="key" data-button="5" data-name="R">R</span></div>
+  </div>
+  <div class="face">
+    <div class="cross" aria-label="十字キー">
+      <span class="key north" data-button="12" data-name="上">↑</span>
+      <span class="key west" data-button="14" data-name="左">←</span><span></span><span class="key" data-button="15" data-name="右">→</span>
+      <span class="key south" data-button="13" data-name="下">↓</span>
+    </div>
+    <div class="middle"><span class="key" data-button="11" data-name="−">−</span><span class="key" data-button="9" data-name="＋">＋</span></div>
+    <div class="cross action" aria-label="A・B・X・Y">
+      <span class="key north" data-button="3" data-name="X">X</span>
+      <span class="key west" data-button="2" data-name="Y">Y</span><span></span><span class="key" data-button="0" data-name="A">A</span>
+      <span class="key south" data-button="1" data-name="B">B</span>
+    </div>
+  </div>
+  <div class="sticks">
+    <figure><figcaption>左スティック</figcaption><div class="track" aria-hidden="true"><span class="dot"></span></div><output>0.00 / 0.00</output></figure>
+    <figure><figcaption>右スティック</figcaption><div class="track" aria-hidden="true"><span class="dot"></span></div><output>0.00 / 0.00</output></figure>
+  </div>
+</section>
+<p><strong id="count"></strong> <span id="remaining"></span></p>
+<button id="reset" type="button">確認結果をリセット</button>
+<p>正面HOMEは診断用です。L・Rは奥まで押すと点灯します。</p>
+<footer><a href="https://github.com/otitbridge/snes-controller-uiapduino/blob/main/docs/development/wii-classic-probe.md">Wii版の入力仕様</a></footer>
+<noscript>入力を表示するにはJavaScriptを有効にしてください。</noscript>
+</main>
+<script>
+'use strict';
+
+const status = document.querySelector('#status');
+const device = document.querySelector('#device');
+const count = document.querySelector('#count');
+const remaining = document.querySelector('#remaining');
+const keys = [...document.querySelectorAll('[data-button]')];
+const sticks = [...document.querySelectorAll('figure')];
+const held = new Set();
+const checked = new Set();
+let active = null;
+
+function write(node, value) {
+  if (node.textContent !== value) node.textContent = value;
+}
+
+function progress() {
+  const missing = keys.filter(key => !checked.has(key)).map(key => key.dataset.name);
+  write(count, checked.size + ' / ' + keys.length);
+  write(remaining, missing.length ? '未確認　' + missing.join('・') : '全14入力の押下・解放を確認しました。');
+}
+
+function showStick(stick, x, y) {
+  const dot = stick.querySelector('.dot');
+  dot.style.left = (50 + 35 * x) + '%';
+  dot.style.top = (50 + 35 * y) + '%';
+  write(stick.querySelector('output'), x.toFixed(2) + ' / ' + y.toFixed(2));
+}
+
+function clearLive() {
+  if (active === null) return;
+  active = null;
+  held.clear();
+  keys.forEach(key => key.classList.remove('held'));
+  sticks.forEach(stick => showStick(stick, 0, 0));
+}
+
+function unavailable(label, detail) {
+  clearLive();
+  write(status, label);
+  write(device, detail);
+}
+
+function render(pad) {
+  const source = pad.index + '/' + pad.id;
+  if (active !== source) {
+    clearLive();
+    checked.clear();
+    active = source;
+  }
+  write(status, '入力受付中');
+  write(device, pad.id || '標準ゲームパッド');
+  for (const key of keys) {
+    const pressed = pad.buttons[Number(key.dataset.button)].pressed;
+    key.classList.toggle('held', pressed);
+    if (pressed) held.add(key);
+    else if (held.delete(key)) checked.add(key);
+  }
+  sticks.forEach((stick, i) => showStick(stick, pad.axes[2 * i], pad.axes[2 * i + 1]));
+  progress();
+}
+
+function poll() {
+  const devices = Array.from(navigator.getGamepads()).filter(pad => pad?.connected);
+  const wii = devices.find(pad => /Wii Classic Wired/i.test(pad.id));
+  const pad = wii || (devices.length === 1 ? devices[0] : null);
+  if (!devices.length) return unavailable('検出 0台', 'USB接続後に物理Aを押して離してください。');
+  if (!pad) return unavailable('複数台を検出', 'Wii版だけを接続してください。');
+  if (pad.mapping !== 'standard' || pad.buttons.length < 16 || pad.axes.length < 4 ||
+      /(?:SNES|N64) Switch Wired/i.test(pad.id)) {
+    return unavailable('標準割り当てを確認できません', pad.id || 'ゲームパッド');
+  }
+  render(pad);
+}
+
+document.querySelector('#reset').addEventListener('click', () => {
+  checked.clear();
+  held.clear();
+  progress();
+});
+progress();
+if (!window.isSecureContext) unavailable('HTTPSが必要', '公開ページをHTTPSで開いてください。');
+else if (typeof navigator.getGamepads !== 'function') unavailable('API未対応', 'SafariなどGamepad API対応のブラウザで開いてください。');
+else {
+  function frame() {
+    if (!document.hidden) {
+      try { poll(); }
+      catch (error) { unavailable('読み取りエラー', error.name); }
+    }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) unavailable('一時停止', '画面を前面にすると再開します。');
+  });
+  frame();
+}
+</script>
+</body>
+</html>

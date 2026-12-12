@@ -11,6 +11,10 @@
 | `sfc-install.bin` | 16230 | `72c5c0cc250b9fff146bbd3fb212648a2265e3bab562b1447e6bbeb61065da48` |
 | `sfc-update.bin` | 8532 | `2f8ba80dadca5064f2c1d8fda0b175323e29b675ed16984409eac0d2801af63c` |
 
+## Wiiクラシック版 v2.2.0
+
+`bash scripts/build_n64_usb_update.sh wii` で `.local/build/wii-usb-update/` に通常版の `wii-install.bin` と `wii-update.bin` を作成します。[Wiiクラシック版のリリース](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.2.0)のZIPにはこの2本、`SHA256SUMS`、[Wii版の導入・更新手順](../docs/getting-started-wii.md)、書き込み用スクリプト、ライセンス資料を同梱します。比較版のBINは対象外です。
+
 ## 旧版 v1.0.0 の再生成
 
 以下はSNES USBキーボード版の配布記録です。[公開済みのv1.0.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v1.0.0)・[利用者向けの書き込み手順](v1.0.0/README.md)

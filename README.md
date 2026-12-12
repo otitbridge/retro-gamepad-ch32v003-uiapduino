@@ -1,14 +1,18 @@
-# UIAPduinoで使うSNES・N64有線USBゲームパッド
+# UIAPduinoで使うSFC・N64・Wiiクラシック有線USBゲームパッド
 
-UIAPduino V1.4を使って、純正のSNES（スーパーファミコン／SFC）またはN64コントローラーでiPhoneのDeltaを操作できます。最新版のファームウェアはどちらもUSBゲームパッド専用です。使うコントローラーに合わせて1本を選び、基板に書き込みます。
+UIAPduino V1.4を使って、純正のSNES（スーパーファミコン／SFC）、N64、WiiクラシックコントローラーでiPhoneのDeltaを操作できます。各版のファームウェアはUSBゲームパッド専用です。使うコントローラーに合わせて1本を選び、基板に書き込みます。
 
 **v2.1.0** はSFC・N64両方のビルド済みBINを同梱しています。各基板が固有のUSBシリアル番号を生成します。初回は基板のRESETを使用し、次回からはA＋B＋STARTを押したままMacへUSB接続して更新できます。[配布ZIP](https://github.com/otitbridge/snes-controller-uiapduino/releases/download/v2.1.0/uiap-gamepads-v2.1.0.zip)・[配線と初回導入](docs/getting-started.md)
+
+**Wiiクラシック版 v2.2.0** は、Wii専用の初回導入・更新用BINを同梱しています。[Wii版の配布ZIP](https://github.com/otitbridge/snes-controller-uiapduino/releases/download/v2.2.0/uiap-wii-classic-wired-v2.2.0.zip)・[Wii版の配線と導入](docs/getting-started-wii.md)
 
 ## コントローラーの入力をブラウザで確認する
 
 SFC版では赤いAを押して離すと、図で押下と解放を確認できます。十字キーを含む12入力に対応しています。[SFCゲームパッド入力テストを開く](https://otitbridge.github.io/snes-controller-uiapduino/sfc/)
 
 ゲームパッド版を接続したiPhoneのSafariでテスト画面を開き、青いAボタンを押して離します。N64の図でボタンの押下と解放を、3Dスティックの位置とX・Yの数値で傾きを確認できます。[N64入力テストを開く](https://otitbridge.github.io/snes-controller-uiapduino/n64/)
+
+Wiiクラシック版では、左右スティックと14入力を確認できます。[Wii入力テスト](https://otitbridge.github.io/snes-controller-uiapduino/wii/)・[Wii版の導入と更新](docs/getting-started-wii.md)
 
 ## 実機で確認したこと
 

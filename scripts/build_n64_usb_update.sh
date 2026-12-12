@@ -5,10 +5,16 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 project="$PWD"
 controller="${1:-n64}"
+core=powera
 case "$controller" in
   n64) sketch=n64_probe; cpp_mode=-DUIAP_N64_GAMEPAD=1; c_mode="$cpp_mode -DUIAP_UID_SERIAL=1" ;;
   sfc) sketch=snes_controller; cpp_mode=-DSNES_SFC_GAMEPAD=1; c_mode=-DUIAP_UID_SERIAL=1 ;;
-  *) echo "Expected n64 or sfc" >&2; exit 2 ;;
+  wii-select-trial) sketch=wii_classic_probe; cpp_mode=-DUIAP_WII_SELECT_TRIAL=1; c_mode=-DUIAP_UID_SERIAL=1; core=wii ;;
+  wii-trigger-probe) sketch=wii_classic_probe; cpp_mode=-DUIAP_WII_TRIGGER_PROBE=1; c_mode=-DUIAP_UID_SERIAL=1; core=wii ;;
+  wii-trigger-hid) sketch=wii_classic_probe; cpp_mode=-DUIAP_WII_TRIGGER_HID=1; c_mode="$cpp_mode -DUIAP_UID_SERIAL=1"; core=wii ;;
+  wii-home-trial) sketch=wii_classic_probe; cpp_mode=-DUIAP_WII_HOME_TRIAL=1; c_mode=-DUIAP_UID_SERIAL=1; core=wii ;;
+  wii) sketch=wii_classic_probe; cpp_mode=; c_mode=-DUIAP_UID_SERIAL=1; core=wii ;;
+  *) echo "Expected n64, sfc, wii, wii-select-trial, wii-trigger-probe, wii-trigger-hid or wii-home-trial" >&2; exit 2 ;;
 esac
 out="$project/.local/build/$controller-usb-update"
 cache="$project/.local/upstream"
@@ -19,7 +25,7 @@ if [[ ! -x "$compiler-gcc" || ! -x .local/bin/arduino-cli ]]; then
   echo 'Run bash scripts/setup_arduino.sh first.' >&2
   exit 1
 fi
-python3 scripts/prepare_gamepad_core.py --powera
+python3 scripts/prepare_gamepad_core.py "--$core"
 mkdir -p "$out" "$cache"
 work="$(mktemp -d "$out/work.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
@@ -60,7 +66,7 @@ PY
 )"
 cp -R "firmware/$sketch" "$work/$sketch"
 cp "$loader/gamepad_update.h" "$work/$sketch/"
-.local/bin/arduino-cli --config-file .local/gamepad-powera-arduino-cli.yaml --no-color compile \
+.local/bin/arduino-cli --config-file ".local/gamepad-$core-arduino-cli.yaml" --no-color compile \
   --fqbn 'UIAP_HID:ch32v:CH32V003:pnum=V14,clock=48MHz_HSI,usb=gamepad,xserial=none,opt=oslto,dbg=none,rtlib=none,pwm=default,upload_method=uiapflash' \
   --build-property "compiler.cpp.extra_flags=$cpp_mode $cpp_flags" \
   --build-property "compiler.c.extra_flags=$c_mode" \

@@ -2,7 +2,7 @@
 
 M5StickS3でiPhoneのDeltaが認識したPowerA互換の識別値（VID/PID `20D6:A711`、機器版 `0510`）と8バイト入力形式を、UIAPduinoの低速USBに移植した。USB製品名は `SNES Switch Wired`。機器固有の識別値を借りる実機比較用ファームである。
 
-UIAPduinoは既存のrv003usbの割り込み処理、ACK再送、GET_REPORTを利用する。入力専用のEP1 INは8バイト、ポーリング間隔は10 ms。ボタン16ビット、十字キー、4軸、予約バイトを送る。SNES版は全軸を中央に保ち、SELECTとSTARTをDeltaのSNES標準割り当てに合わせてL2とR2に送る。
+UIAPduinoは既存のrv003usbの割り込み処理、ACK再送、GET_REPORTを利用する。入力専用のEP1 INは8バイト、ポーリング間隔は10 ms。ボタン16ビット、十字キー、4軸、予約バイトを送る。SNES版は全軸を中央に保ち、物理SELECTをUSBのL2、物理STARTをR2として送る。DeltaのGBA・SFC標準マッピングはL2をゲーム内のSELECT、R2をSTARTに変換する。[GBA標準マッピング](https://github.com/rileytestut/GBADeltaCore/blob/master/GBADeltaCore/Standard.deltamapping)・[SFC標準マッピング](https://github.com/rileytestut/SNESDeltaCore/blob/master/SNESDeltaCore/Standard.deltamapping)
 
 ## ビルドと確認
 
@@ -26,4 +26,10 @@ UIAPduinoは既存のrv003usbの割り込み処理、ACK再送、GET_REPORTを�
 
 Macでは A → B → X → Y → L → R → SELECT → START → 上 → 下 → 左 → 右の順で操作し、12回の押下と12回の解放が一致した。十字キーのHID値は順に `0, 4, 6, 2`、解放時は `8`。全24状態で4軸は中央だった。ホスト上では `c++ -std=c++11 tests/sfc_gamepad_test.cpp -o /tmp/sfc-gamepad-test && /tmp/sfc-gamepad-test` で12入力の全4,096通りの変換を確認できる。
 
-DeltaのSNESタイトルで標準割り当てのX・Y・L・R・SELECT・STARTを確認する実機試験は、2026-12-03に保留とした。
+### SELECTの決定（2026-12-12）
+
+**SFCの物理SELECTは、USBのL2（ボタンビット6）として送る現行仕様を採用する。** DeltaのGBA・SFCの標準設定ではL2がゲーム内のSELECTに変換される。
+
+物理SELECTの出力だけをUSBボタンのビット8へ移した比較版では、iPhoneがSafariに切り替わった。GameControllerProbeには `Button Options` が列挙されたが、押下・解放は記録されなかった。ビット8への変更は不採用とし、SFC版のSELECT割り当ての見直しは終了した。基板にはL2版を書き戻し、全セクタ一致とMacでの通常起動を確認した。
+
+GBA版『シナモロール ふわふわ大作戦』では、物理SELECTがゲーム内のSELECTとして機能したとの実機報告がある。DeltaのSFCタイトルで標準設定のX・Y・L・R・SELECT・STARTを確認する実機試験は未実施。
