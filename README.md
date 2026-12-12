@@ -1,12 +1,12 @@
 # UIAPduinoで使うファミコン・SFC・N64・Wiiクラシック有線USBゲームパッド
 
-UIAPduino V1.4を使って、ファミコン（1P・2P）、SNES（スーパーファミコン／SFC）、N64、Wiiクラシックの各コントローラーでiPhoneのDeltaを操作できます。各版のファームウェアはUSBゲームパッド専用です。コントローラーに合うBINを選び、基板に書き込みます。ファミコン版は公開準備中のプレビューです。
+UIAPduino V1.4を使って、ファミコン（1P・2P）、SNES（スーパーファミコン／SFC）、N64、Wiiクラシックの各コントローラーでiPhoneのDeltaを操作できます。各版のファームウェアはUSBゲームパッド専用です。コントローラーに合うBINを選び、基板に書き込みます。ファミコン版はプレビューです。
 
 **SFC・N64版 v2.1.0** はSFC・N64両方のビルド済みBINを同梱しています。各基板が固有のUSBシリアル番号を生成します。初回は基板のRESETを使用し、次回からはA＋B＋STARTを押したままMacへUSB接続して更新できます。[配布ZIP](https://github.com/otitbridge/snes-controller-uiapduino/releases/download/v2.1.0/uiap-gamepads-v2.1.0.zip)・[配線と初回導入](docs/getting-started.md)
 
 **Wiiクラシック版 v2.2.0** は、Wii専用の初回導入・更新用BINを同梱しています。[Wii版の配布ZIP](https://github.com/otitbridge/snes-controller-uiapduino/releases/download/v2.2.0/uiap-wii-classic-wired-v2.2.0.zip)・[Wii版の配線と導入](docs/getting-started-wii.md)
 
-**ファミコン版 v2.3.0（プレビュー）** は、1P・2Pそれぞれの初回導入用・更新用BINを用意しています。初回は基板のRESETを使います。更新操作は1PがA＋B＋START、2PがA＋Bで、1Pの更新操作は実機確認待ちです。[ファミコン版の配線と導入](docs/getting-started-famicom.md)
+**ファミコン版 v2.3.0（プレビュー）** は、1P・2Pそれぞれの初回導入用・更新用BINを用意しています。初回は基板のRESETを使います。更新操作は1PがA＋B＋START、2PがA＋Bで、1Pの更新操作は実機確認待ちです。[ファミコン版の配布ページ](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.3.0)・[ファミコン版の配線と導入](docs/getting-started-famicom.md)
 
 ## コントローラーの入力をブラウザで確認する
 
