@@ -1,6 +1,6 @@
-# UIAPduinoで使うSFC・N64・Wiiクラシック有線USBゲームパッド
+# UIAPduinoで使うファミコン・SFC・N64・Wiiクラシック有線USBゲームパッド
 
-UIAPduino V1.4を使って、純正のSNES（スーパーファミコン／SFC）、N64、WiiクラシックコントローラーでiPhoneのDeltaを操作できます。各版のファームウェアはUSBゲームパッド専用です。使うコントローラーに合わせて1本を選び、基板に書き込みます。
+UIAPduino V1.4を使って、ファミコン（1P・2P）、SNES（スーパーファミコン／SFC）、N64、Wiiクラシックの各コントローラーでiPhoneのDeltaを操作できます。各版のファームウェアはUSBゲームパッド専用です。コントローラーに合うBINを選び、基板に書き込みます。ファミコン版は公開準備中のプレビューです。
 
 **v2.1.0** はSFC・N64両方のビルド済みBINを同梱しています。各基板が固有のUSBシリアル番号を生成します。初回は基板のRESETを使用し、次回からはA＋B＋STARTを押したままMacへUSB接続して更新できます。[配布ZIP](https://github.com/otitbridge/snes-controller-uiapduino/releases/download/v2.1.0/uiap-gamepads-v2.1.0.zip)・[配線と初回導入](docs/getting-started.md)
 
