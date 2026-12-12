@@ -35,6 +35,7 @@ a { color: #075b79; }
 <main>
 <h1>Wiiクラシック 入力テスト</h1>
 <p>Wii Classic Wiredを接続し、物理Aを押して離してください。</p>
+<button id="scan" type="button">入力を再確認</button>
 <div class="status" role="status">
   <strong id="status">接続待ち</strong>
   <p id="device"></p>
@@ -71,7 +72,7 @@ a { color: #075b79; }
 <script>
 'use strict';
 
-const status = document.querySelector('#status');
+const statusText = document.querySelector('#status');
 const device = document.querySelector('#device');
 const count = document.querySelector('#count');
 const remaining = document.querySelector('#remaining');
@@ -108,7 +109,7 @@ function clearLive() {
 
 function unavailable(label, detail) {
   clearLive();
-  write(status, label);
+  write(statusText, label);
   write(device, detail);
 }
 
@@ -119,7 +120,7 @@ function render(pad) {
     checked.clear();
     active = source;
   }
-  write(status, '入力受付中');
+  write(statusText, '入力受付中');
   write(device, pad.id || '標準ゲームパッド');
   for (const key of keys) {
     const pressed = pad.buttons[Number(key.dataset.button)].pressed;
@@ -132,7 +133,7 @@ function render(pad) {
 }
 
 function poll() {
-  const devices = Array.from(navigator.getGamepads()).filter(pad => pad?.connected);
+  const devices = Array.from(navigator.getGamepads()).filter(pad => pad && pad.connected);
   const wii = devices.find(pad => /Wii Classic Wired/i.test(pad.id));
   const pad = wii || (devices.length === 1 ? devices[0] : null);
   if (!devices.length) return unavailable('検出 0台', 'USB接続後に物理Aを押して離してください。');
@@ -153,15 +154,22 @@ progress();
 if (!window.isSecureContext) unavailable('HTTPSが必要', '公開ページをHTTPSで開いてください。');
 else if (typeof navigator.getGamepads !== 'function') unavailable('API未対応', 'SafariなどGamepad API対応のブラウザで開いてください。');
 else {
+  function sample() {
+    if (document.hidden) return;
+    try { poll(); }
+    catch (error) { unavailable('読み取りエラー', error.name); }
+  }
   function frame() {
-    if (!document.hidden) {
-      try { poll(); }
-      catch (error) { unavailable('読み取りエラー', error.name); }
-    }
+    sample();
     requestAnimationFrame(frame);
   }
+  window.addEventListener('gamepadconnected', sample);
+  window.addEventListener('gamepaddisconnected', sample);
+  window.addEventListener('focus', sample);
+  document.querySelector('#scan').addEventListener('click', sample);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) unavailable('一時停止', '画面を前面にすると再開します。');
+    else sample();
   });
   frame();
 }
