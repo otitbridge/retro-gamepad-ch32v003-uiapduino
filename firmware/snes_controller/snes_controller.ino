@@ -19,7 +19,11 @@ bool suppressBootSelect = false;
 #include "gamepad_update.h"
 
 static void checkStartupUpdate() {
+#if defined(UIAP_FAMICOM_MIC_L3)
+  constexpr uint16_t chord = SnesHid::kA | SnesHid::kB;
+#else
   constexpr uint16_t chord = SnesHid::kA | SnesHid::kB | SnesHid::kStart;
+#endif
   const uint32_t start = millis();
   while (SnesReader::read().pressed == chord) {
     if (millis() - start >= 1000) {
@@ -64,7 +68,29 @@ void setup() {
 }
 
 void loop() {
-#if SNES_SFC_DIAGNOSTIC
+#if defined(UIAP_FAMICOM_MIC_PROBE)
+  uint16_t minimum = 1023;
+  uint16_t maximum = 0;
+  const uint32_t started = millis();
+  do {
+    const uint16_t sample = analogRead(PIN_A1);
+    if (sample < minimum) minimum = sample;
+    if (sample > maximum) maximum = sample;
+  } while (millis() - started < 100);
+  // Use separate thresholds and consecutive windows to reject brief changes.
+  static bool micActive = false;
+  static uint8_t consecutiveWindows = 0;
+  const uint16_t span = maximum - minimum;
+  const bool crossesThreshold = micActive ? span <= 60 : span >= 120;
+  if (!crossesThreshold) {
+    consecutiveWindows = 0;
+  } else if (++consecutiveWindows >= (micActive ? 3 : 2)) {
+    micActive = !micActive;
+    consecutiveWindows = 0;
+  }
+  UsbBackend::stageMicSample(SnesReader::read().pressed, minimum, maximum, micActive);
+  return;
+#elif SNES_SFC_DIAGNOSTIC
   SnesDiagnostic::stageSample(SnesReader::read());
 #else
   uint16_t desiredButtons = 0;

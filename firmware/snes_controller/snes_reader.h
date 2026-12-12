@@ -24,14 +24,28 @@ Sample readFrame(IO& io) {
   io.latch(false);
   io.waitUs(6);
   uint16_t raw = 0;
-  for (uint8_t bit = 0; bit < 16; ++bit) {
+#ifdef UIAP_FAMICOM_1P
+  constexpr uint8_t frameBits = 8;
+#else
+  constexpr uint8_t frameBits = 16;
+#endif
+  for (uint8_t bit = 0; bit < frameBits; ++bit) {
     if (io.dataHigh()) raw |= static_cast<uint16_t>(1U << bit);
     io.clock(false);
     io.waitUs(6);
     io.clock(true);
     io.waitUs(6);
   }
+#ifdef UIAP_FAMICOM_1P
+  // Famicom sends A, B, SELECT, START, then directions.
+  // Normalize to the existing SFC button flags used by USB and the updater.
+  const uint16_t pressed = (~raw) & 0xFFu;
+  return {raw, static_cast<uint16_t>((pressed & 0xFCu) |
+                                    ((pressed & 1u) << 8) |
+                                    ((pressed & 2u) >> 1))};
+#else
   return {raw, static_cast<uint16_t>((~raw) & 0x0FFFU)};
+#endif
 }
 
 // Arduino adapter; available only in explicit SFC diagnostic/keyboard builds.

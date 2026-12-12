@@ -32,6 +32,24 @@ void begin() {
 }
 
 #ifdef UIAP_POWERA_INPUT
+#ifdef UIAP_FAMICOM_MIC_PROBE
+void stageMicSample(uint16_t buttons, uint16_t minimum, uint16_t maximum, bool micActive) {
+  auto report = SwitchWired::snesReport(buttons);
+#ifdef UIAP_FAMICOM_MIC_L3
+  if (micActive) report.buttons |= 1u << 10;
+  (void)minimum;
+  (void)maximum;
+#else
+  // The Mac diagnostic reads raw bytes. Each ADC value is 10-bit little-endian.
+  report.lx = minimum & 0xff;
+  report.ly = minimum >> 8;
+  report.rx = maximum & 0xff;
+  report.ry = maximum >> 8;
+  report.vendor = 1u | (micActive ? 2u : 0u);
+#endif
+  uiapgamepad_set_report(reinterpret_cast<const uint8_t*>(&report));
+}
+#endif
 void stageButtons(uint16_t buttons) {
   const auto report = SwitchWired::snesReport(buttons);
   uiapgamepad_set_report(reinterpret_cast<const uint8_t*>(&report));

@@ -1,0 +1,11 @@
+--- a/cores/arduino/usb_config.h
++++ b/cores/arduino/usb_config.h
+@@ -58,7 +58,7 @@
+ #define STR_PRODUCT      u"N64 Switch Wired"
+ #define STR_SERIAL       u"UIAPN6401"
+ #else
+-#define STR_PRODUCT      u"SNES Switch Wired"
++#define STR_PRODUCT      u"Famicom Wired"
+ #define STR_SERIAL       u"UIAPSNES01"
+ #endif
+ struct usb_string_descriptor_struct {

@@ -8,6 +8,9 @@ namespace UsbBackend {
 
 // Stage neutral before enabling USB. Call once from setup().
 void begin();
+#ifdef UIAP_FAMICOM_MIC_PROBE
+void stageMicSample(uint16_t buttons, uint16_t minimum, uint16_t maximum, bool micActive);
+#endif
 
 // Publish the latest input state from the main loop. selectBackspace applies
 // only to the keyboard report. Host receipt is asynchronous.

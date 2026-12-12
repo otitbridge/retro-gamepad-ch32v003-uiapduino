@@ -13,8 +13,11 @@ case "$controller" in
   wii-trigger-probe) sketch=wii_classic_probe; cpp_mode=-DUIAP_WII_TRIGGER_PROBE=1; c_mode=-DUIAP_UID_SERIAL=1; core=wii ;;
   wii-trigger-hid) sketch=wii_classic_probe; cpp_mode=-DUIAP_WII_TRIGGER_HID=1; c_mode="$cpp_mode -DUIAP_UID_SERIAL=1"; core=wii ;;
   wii-home-trial) sketch=wii_classic_probe; cpp_mode=-DUIAP_WII_HOME_TRIAL=1; c_mode=-DUIAP_UID_SERIAL=1; core=wii ;;
+  famicom-mic-probe) sketch=snes_controller; cpp_mode="-DSNES_SFC_GAMEPAD=1 -DUIAP_FAMICOM_1P=1 -DUIAP_FAMICOM_MIC_PROBE=1"; c_mode=-DUIAP_UID_SERIAL=1; core=famicom ;;
+  famicom-mic-l3) sketch=snes_controller; cpp_mode="-DSNES_SFC_GAMEPAD=1 -DUIAP_FAMICOM_1P=1 -DUIAP_FAMICOM_MIC_PROBE=1 -DUIAP_FAMICOM_MIC_L3=1"; c_mode=-DUIAP_UID_SERIAL=1; core=famicom ;;
+  famicom) sketch=snes_controller; cpp_mode="-DSNES_SFC_GAMEPAD=1 -DUIAP_FAMICOM_1P=1"; c_mode=-DUIAP_UID_SERIAL=1; core=famicom ;;
   wii) sketch=wii_classic_probe; cpp_mode=; c_mode=-DUIAP_UID_SERIAL=1; core=wii ;;
-  *) echo "Expected n64, sfc, wii, wii-select-trial, wii-trigger-probe, wii-trigger-hid or wii-home-trial" >&2; exit 2 ;;
+  *) echo "Expected n64, sfc, famicom, famicom-mic-probe, famicom-mic-l3, wii, wii-select-trial, wii-trigger-probe, wii-trigger-hid or wii-home-trial" >&2; exit 2 ;;
 esac
 out="$project/.local/build/$controller-usb-update"
 cache="$project/.local/upstream"

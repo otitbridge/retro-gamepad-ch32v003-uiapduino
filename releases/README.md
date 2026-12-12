@@ -15,6 +15,17 @@
 
 `bash scripts/build_n64_usb_update.sh wii` で `.local/build/wii-usb-update/` に通常版の `wii-install.bin` と `wii-update.bin` を作成します。[Wiiクラシック版のリリース](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.2.0)のZIPにはこの2本、`SHA256SUMS`、[Wii版の導入・更新手順](../docs/getting-started-wii.md)、書き込み用スクリプト、ライセンス資料を同梱します。比較版のBINは対象外です。
 
+## ファミコン版 v2.3.0（プレビュー）
+
+[1P・2Pの配線と導入手順](../docs/getting-started-famicom.md)を参照。配布候補は、1Pの `famicom-install.bin` と2Pの `famicom-mic-l3-install.bin`。初回はどちらも基板のRESETで書き込む。以降の更新操作は1PがA＋B＋START、2PがA＋B。2Pのマイク入力はL3で出力する。2Pのボタン操作による更新は実機確認済み。1Pは実機確認待ち。
+
+```sh
+bash scripts/build_n64_usb_update.sh famicom
+bash scripts/build_n64_usb_update.sh famicom-mic-l3
+```
+
+[GitHub Releases](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.3.0)
+
 ## 旧版 v1.0.0 の再生成
 
 以下はSNES USBキーボード版の配布記録です。[公開済みのv1.0.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v1.0.0)・[利用者向けの書き込み手順](v1.0.0/README.md)
