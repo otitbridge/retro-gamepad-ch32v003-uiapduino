@@ -26,6 +26,10 @@ bash scripts/build_n64_usb_update.sh famicom-mic-l3
 
 [GitHub Releases](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.3.0)
 
+## ゲームキューブ版の配布候補
+
+`bash scripts/build_n64_usb_update.sh gamecube` で、初回導入用 `gamecube-install.bin` と更新用 `gamecube-update.bin` を生成する。検証済みの `gamecube-analog-trigger-trial` と同じビルド設定を使用する。ZIPにはBIN、書き込みスクリプト、チェックサム、ソースとライセンス資料を同梱する。[ゲームキューブ版の配線・書き込み手順](../docs/getting-started-gamecube.md)
+
 ## 旧版 v1.0.0 の再生成
 
 以下はSNES USBキーボード版の配布記録です。[公開済みのv1.0.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v1.0.0)・[利用者向けの書き込み手順](v1.0.0/README.md)
