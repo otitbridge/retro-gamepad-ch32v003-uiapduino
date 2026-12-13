@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ファミコン入力テスト | UIAPduino</title>
+<style>
+:root { color-scheme: light; font: 16px/1.55 system-ui,sans-serif; color: #30201e; background: #f7f1e6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100%,46rem); margin: auto; padding: clamp(16px,4vw,36px); }
+h1 { margin: 0 0 1rem; font-size: clamp(1.55rem,5vw,2.25rem); }
+.settings { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; }
+label { display: grid; gap: .2rem; font-size: .9rem; }
+button,select { font: inherit; color: inherit; padding: .45rem .65rem; background: white; border: 1px solid #a99586; border-radius: 6px; max-width: 100%; }
+#device { max-width: min(24rem,80vw); }
+#status { min-height: 1.55em; overflow-wrap: anywhere; }
+.pad { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; gap: 3%; padding: 7% 5%; background: #e9d29d; border: .45rem solid #7f232d; border-radius: 1.1rem; box-shadow: inset 0 0 0 2px #b7814e; }
+.dpad { display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); aspect-ratio: 1; max-width: 9rem; }
+.keys { display: flex; justify-content: center; align-items: center; gap: .35rem; }
+.middle { display: grid; gap: .5rem; text-align: center; }
+.middle strong { font-size: clamp(.8rem,3.1vw,1.4rem); color: #6c2431; }
+.key { display: grid; place-items: center; min-width: 0; background: #2d2929; color: white; border-radius: 5px; font-weight: 700; }
+.key.held { background: #b12733; outline: 2px solid white; outline-offset: -3px; }
+.center { grid-area: 2 / 2; background: #2d2929; }
+.up { grid-area: 1 / 2; } .down { grid-area: 3 / 2; }
+.left { grid-area: 2 / 1; } .right { grid-area: 2 / 3; }
+.small { flex: 1; padding: .25rem .1rem; font-size: clamp(.58rem,2.2vw,.88rem); }
+.face .key { width: min(100%,3.6rem); aspect-ratio: 1; border-radius: 50%; font-size: clamp(.8rem,3vw,1.35rem); }
+.readout { margin: .8rem 0; }
+details { padding: .75rem; background: #fffaf2; border: 1px solid #d7c4ae; border-radius: .6rem; }
+summary { cursor: pointer; font-weight: 600; }
+a { color: #792332; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ファミコン入力テスト</h1>
+  <div class="settings">
+    <label>コントローラーの種類
+      <select id="player"><option value="1">1P</option><option value="2">2P</option></select>
+    </label>
+    <label>USB機器
+      <select id="device" disabled><option value="">接続待ち</option></select>
+    </label>
+    <button id="scan" type="button">入力を再確認</button>
+  </div>
+  <p id="status" role="status">ファミコンをUSB接続し、物理Aボタンを押して離してください。</p>
+  <noscript>入力を確認するにはJavaScriptを有効にしてください。</noscript>
+  <div class="pad" aria-hidden="true">
+    <div class="dpad">
+      <span class="key up" data-button="12" data-name="上">↑</span>
+      <span class="key down" data-button="13" data-name="下">↓</span>
+      <span class="key left" data-button="14" data-name="左">←</span>
+      <span class="key right" data-button="15" data-name="右">→</span>
+      <span class="center"></span>
+    </div>
+    <div class="middle">
+      <strong id="pad-label">1P</strong>
+      <div class="keys" id="one">
+        <span class="key small" data-button="6" data-name="SELECT">SELECT</span>
+        <span class="key small" data-button="7" data-name="START">START</span>
+      </div>
+      <div class="keys" id="two" hidden>
+        <span class="key small" data-button="10" data-name="マイク">マイク</span>
+      </div>
+    </div>
+    <div class="keys face">
+      <span class="key" data-button="1" data-name="B">B</span>
+      <span class="key" data-button="0" data-name="A">A</span>
+    </div>
+  </div>
+  <p class="readout">反応中 <strong id="held">—</strong></p>
+  <details open>
+    <summary>押して離したボタン <span id="count">0 / 8</span></summary>
+    <p id="remaining"></p>
+    <p id="mic-note" hidden>マイクは対応版で発声に反応します。ボタンの確認数は6個です。</p>
+    <button id="reset" type="button">確認結果をリセット</button>
+  </details>
+  <p><a href="https://github.com/otitbridge/snes-controller-uiapduino/blob/main/docs/getting-started-famicom.md">配線・導入手順</a></p>
+</main>
+<script>
+'use strict';
+
+const player = document.querySelector('#player');
+const device = document.querySelector('#device');
+const status = document.querySelector('#status');
+const keys = [...document.querySelectorAll('[data-button]')];
+const held = new Set();
+const checked = new Set();
+let active = '';
+let deviceList = '';
+
+function write(id, value) {
+  const element = document.getElementById(id);
+  if (element.textContent !== value) element.textContent = value;
+}
+
+function visibleKeys() {
+  return keys.filter(key => !key.closest('[hidden]'));
+}
+
+function progress() {
+  const names = visibleKeys().map(key => key.dataset.name).filter(name => name !== 'マイク');
+  const remaining = names.filter(name => !checked.has(name));
+  write('count', (names.length - remaining.length) + ' / ' + names.length);
+  write('remaining', remaining.length ? '未確認 ' + remaining.join('、') : 'すべて確認済み');
+}
+
+function clearHeld() {
+  held.clear();
+  for (const key of keys) key.classList.remove('held');
+  write('held', '—');
+}
+
+function reset() {
+  clearHeld();
+  checked.clear();
+  progress();
+}
+
+function poll() {
+  if (!window.isSecureContext || typeof navigator.getGamepads !== 'function') {
+    write('status', 'HTTPS対応のブラウザで開いてください。');
+    return;
+  }
+  let pads;
+  try {
+    pads = Array.from(navigator.getGamepads()).filter(pad => pad?.connected && /Famicom Wired/i.test(pad.id));
+  } catch {
+    clearHeld();
+    write('status', 'ブラウザがゲームパッドへのアクセスを許可していません。');
+    return;
+  }
+
+  const list = JSON.stringify(pads.map(pad => [pad.index, pad.id]));
+  if (list !== deviceList) {
+    const previous = device.value;
+    device.replaceChildren(new Option(pads.length ? '選択してください' : '接続待ち', ''));
+    for (const pad of pads) device.add(new Option(pad.id + ' (' + (pad.index + 1) + ')', String(pad.index)));
+    device.value = pads.length === 1 ? String(pads[0].index) : previous;
+    device.disabled = pads.length < 2;
+    deviceList = list;
+  }
+  const pad = pads.find(candidate => String(candidate.index) === device.value);
+  const identity = pad ? pad.index + '/' + pad.id : '';
+  if (identity !== active) {
+    active = identity;
+    reset();
+  }
+  if (!pad) {
+    write('status', pads.length ? '確認するUSB機器と、対応する1P・2Pを選んでください。' : 'ファミコンをUSB接続し、物理Aボタンを押して離してください。');
+    return;
+  }
+  if (pad.mapping !== 'standard' || pad.buttons.length < 16) {
+    clearHeld();
+    write('status', 'このブラウザでは標準のボタン割り当てを取得できません。');
+    return;
+  }
+  write('status', '検出 ' + pads.length + '台 · ' + pad.id);
+  for (const key of visibleKeys()) {
+    const {name, button} = key.dataset;
+    const pressed = pad.buttons[Number(button)].pressed;
+    key.classList.toggle('held', pressed);
+    if (pressed) held.add(name);
+    else if (held.delete(name) && name !== 'マイク') checked.add(name);
+  }
+  write('held', [...held].join('、') || '—');
+  progress();
+}
+
+function changePlayer() {
+  const two = player.value === '2';
+  document.querySelector('#one').hidden = two;
+  document.querySelector('#two').hidden = !two;
+  document.querySelector('#mic-note').hidden = !two;
+  write('pad-label', two ? '2P' : '1P');
+  reset();
+  poll();
+}
+
+player.addEventListener('change', changePlayer);
+device.addEventListener('change', poll);
+document.querySelector('#reset').addEventListener('click', reset);
+document.querySelector('#scan').addEventListener('click', poll);
+window.addEventListener('gamepadconnected', poll);
+window.addEventListener('gamepaddisconnected', poll);
+window.addEventListener('focus', poll);
+document.addEventListener('visibilitychange', () => document.hidden ? clearHeld() : poll());
+changePlayer();
+function frame() {
+  if (!document.hidden) poll();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

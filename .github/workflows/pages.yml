@@ -7,6 +7,7 @@ on:
       - _site/sfc/index.html
       - _site/n64/index.html
       - _site/wii/index.html
+      - _site/famicom/index.html
       - tests/sfc_keyboard_probe.html
       - .github/workflows/pages.yml
   workflow_dispatch:
