@@ -69,6 +69,14 @@ USB比較版（`wii-trigger-hid`）では、L・Rの深さを8バイトのUSBレ
 
 **初回配布は現行の割り当てを採用する。** 物理L・Rは奥まで押したときにL1・R1、物理ZL・ZRは独立したL2・R2として送る。L・Rの押し込み量はMacで測定済みで、iPhoneでのアナログ出力は保留とする。
 
+#### 後日の実装候補：L1・R1のアナログ化
+
+GC版では、既存のL2・R2に対応するHID Button 7・8を段階値に変更すると、iPhoneで左右のトリガーの中間値を取得できた。Wiiクラシック版では同じ方法をL1・R1に適用し、物理L・Rに対応するHID Button 5・6を段階値に変更する比較版を検討する。ZL・ZRは現在のデジタルL2・R2を維持する。[GC版のアナログ出力試験](gamecube-joybus.md#lrのアナログ出力)
+
+Appleの拡張ゲームパッド仕様では、Left ShoulderとRight Shoulderはアナログ値を扱える。現行のWii版USBプロファイルで実際に段階値が公開されるかは未確認。実装時はiPhoneのGameControllerProbeで、L・Rを片側ずつ浅く押す、クリック直前まで押す、奥まで押す、離すの順に試す。L1・R1に左右独立の中間値が出て解放時に0へ戻ることと、ZL・ZRが引き続きL2・R2のデジタル入力として独立して動作することを確認する。[AppleのL1仕様](https://developer.apple.com/documentation/gamecontroller/gcextendedgamepad/leftshoulder)・[R1仕様](https://developer.apple.com/documentation/gamecontroller/gcextendedgamepad/rightshoulder)
+
+実装と実機試験は後日とする。
+
 ### 正面HOMEからDeltaのメニューを開く試験
 
 - USBボタンのビット12では、iOS 26.6.2のGameControllerProbeで `Button Options` の押下・解放を記録した。Deltaでの実機操作では短押しでスクリーンショット、長押しで画面収録が作動し、Deltaのゲーム内メニューは開かなかった。
