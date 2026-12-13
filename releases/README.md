@@ -2,7 +2,7 @@
 
 ## ゲームパッド版の配布対象
 
-[v2.1.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.1.0)のZIPにはSFCとN64それぞれの初回用（install）と更新用（update）が入っています。[導入手順](../docs/getting-started.md)
+[v2.1.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.1.0)のZIPにはSFCとN64それぞれの初回用（install）と更新用（update）が入っています。[SFCの導入手順](../docs/getting-started-sfc.md)・[N64の導入手順](../docs/getting-started-n64.md)
 
 | BIN | バイト数 | SHA-256 |
 |---|---:|---|

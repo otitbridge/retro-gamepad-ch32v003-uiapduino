@@ -1,49 +1,57 @@
 # Wiiクラシックコントローラーの導入
 
-対象はUIAPduino Pro Micro CH32V003 V1.4と、初代Wiiクラシックコントローラー（RVL-005）です。書き込みにはMac、Python 3、データ通信対応のUSBケーブルを使います。
+## 対応機器と配布ファイル
+
+初代Wiiクラシックコントローラー（RVL-005）をUIAPduino Pro Micro CH32V003 V1.4に接続します。書き込みにはMac、Python 3、データ通信対応のUSBケーブルを使います。
+
+[v2.2.0の配布ページ](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.2.0)から配布ZIPを取得します。 `wii-install.bin` と `wii-update.bin` を使います。
 
 ## 配線
 
-USBを抜いた状態で、コントローラーの4線を確認します。切断したケーブルを使う場合は、プラグ接点との導通や基板上の表示で信号を特定してください。芯線の色はケーブルによって異なります。
+USBを抜いて作業します。切断したケーブルを使う場合は、プラグ接点との導通や基板上の表示で信号を特定してください。芯線の色はケーブルによって異なります。
 
-| Wii側 | UIAPduino基板上の表示 |
-| --- | --- |
-| 電源 | **3.3V** |
-| GND | GND |
-| SDA | 3 |
-| SCL | 4 |
+| コントローラー側の信号 | UIAPduino基板上の表示 | 備考 |
+| --- | --- | --- |
+| 電源 | 3V3 | 3.3 V出力 |
+| GND | GND | 共通GND |
+| SDA | 3 | I²Cデータ |
+| SCL | 4 | I²Cクロック |
 
-Wii側の電源とI²Cのプルアップ先は3.3Vです。USBを挿す前に電源・GNDの取り違えや短絡がないことを確認してください。[UIAPduino V1.4回路図](https://www.uiap.jp/doc/UIAPduino-Pro-Micro-CH32V003-V1dot4-sch.pdf)
+Wii側の電源とI²Cのプルアップ先は3.3 Vです。USBを挿す前に電源・GNDの取り違えや短絡がないことを確認してください。[UIAPduino V1.4のピン配置図](https://www.uiap.jp/img/UIAPduino-Pro-Micro-CH32V003-V1dot4-Pinout-Diagram-s.avif)・[UIAPduino V1.4回路図](https://www.uiap.jp/doc/UIAPduino-Pro-Micro-CH32V003-V1dot4-sch.pdf)
 
 ## 初回導入
 
-配布ZIPを展開し、そのフォルダーをターミナルで開きます。BINを照合し、書き込みツールを用意します。
+配布ZIPを展開し、そのフォルダーをターミナルで開きます。チェックサムを照合し、書き込みツールを用意します。
 
 ```sh
 shasum -a 256 -c SHA256SUMS
 bash scripts/setup_uiapflash.sh .local/arduino-data/packages/UIAP_HID/tools/uiapflash/1.0.0
 ```
 
-コントローラーを外したUIAPduinoのRESETを押しながらMacへUSBを挿し、直後にRESETを離します。Macに `32V003` が現れたら実行します。
+コントローラーを外し、書き込む基板1枚だけをMacに接続します。基板のRESETを先に押したままUSBを挿し、挿した直後に離します。Macに `32V003` が現れたら、次のコマンドを実行します。
 
 ```sh
 python3 scripts/flash_n64_usb_update.py install --controller wii
 ```
 
-照合が終わったらUSBを抜いてWiiコントローラーを配線します。iPhoneへ通常接続し、Deltaのコントローラー設定から `Wii Classic Wired` を選びます。
+書き込みと照合が終わったら、USBを抜いてコントローラーを配線します。
 
 ## 次回からの更新
 
-Wiiコントローラーを配線したまま、A＋B＋「＋」だけを先に押してMacへUSBを挿します。約3秒保持して離し、Macに `UIAP Gamepad Update` が現れたら実行します。
+コントローラーを配線したまま、A＋B＋「＋」だけを先に押してMacへUSB接続します。約3秒保持して離します。Macに `UIAP Gamepad Update` が現れたら実行します。
 
 ```sh
 python3 scripts/flash_n64_usb_update.py update --controller wii
 ```
 
-更新用の `wii-update.bin` はゲームパッド領域に書き込まれ、照合後に `Wii Classic Wired` が起動します。旧開発版からの移行時は、基板に入っている版の更新操作を使います。A＋B＋「−」を使う旧開発版では、その3ボタンで更新待機に入ってください。
+A＋B＋「−」を使う旧開発版から移行する場合は、旧版の3ボタンで更新待機に入ります。
 
-## 入力
+書き込みと照合が終わってもゲームパッドが自動で現れない場合は、全ボタンを離してUSBを挿し直します。
 
-ブラウザのWii入力テストでは、左右スティックの4軸と、A・B・X・Y・L・R・ZL・ZR・「−」「＋」・十字キー4方向の押下と解放を確認できます。L・Rは奥まで押したときに反応します。正面HOMEはMacの診断用です。
+## iPhone・Deltaで使う
 
-「−」は右スティック押し込みとして送ります。Deltaでの用途はゲーム機種と設定に応じて決まります。
+全ボタンを離し、基板のRESETを押さずにiPhoneへUSB接続します。Deltaの **Settings → Controllers → Player 1** で `Wii Classic Wired` を選びます。
+
+公開テスターを開き、物理Aを押して離します。左右スティックとA・B・X・Y・L・R・ZL・ZR・「−」「＋」・十字キー4方向を確認できます。[入力テスター](https://otitbridge.github.io/snes-controller-uiapduino/wii/)
+
+L・Rは奥まで押したときに反応します。「−」は右スティック押し込みとして送ります。正面HOMEはMacの診断用です。

@@ -1,6 +1,6 @@
 # ビルド・書き込みと開発用ツール
 
-最新版はSNES用とN64用のUSBゲームパッドです。macOSで以下の環境を準備し、プロジェクトのルートで使用するコントローラー用のコマンドを実行します。[配線・書き込み・Delta設定](getting-started.md)
+macOSで以下の環境を準備し、プロジェクトのルートで対象のコマンドを実行します。各コントローラーの配線と配布用BINの書き込みは[機種別の導入手順](publication.md#usbゲームパッド版)を参照してください。
 
 ## 開発環境
 
@@ -87,7 +87,7 @@ shasum -a 256 .local/build/sfc-keyboard/snes_controller.ino.bin
 
 ## USB識別と書き込み方法
 
-ゲームパッド版のBINを選ぶ手順は[ゲームパッドの書き込み](getting-started.md#基板への書き込み)にあります。以下は旧キーボード版の例です。全ボタンを離してUSBを外します。RESETを押しながらMacへ接続し、接続直後にRESETを離します。
+配布用ゲームパッド版の書き込みは[機種別の導入手順](publication.md#usbゲームパッド版)を参照してください。以下は旧キーボード版の例です。全ボタンを離してUSBを外します。RESETを押しながらMacへ接続し、接続直後にRESETを離します。
 
 ```sh
 .local/arduino-data/packages/UIAP_HID/tools/uiapflash/1.0.0/uiapflash --list

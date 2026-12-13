@@ -4,7 +4,7 @@
 
 2026-11-10、P2の最小HIDファームウェアをビルドし、全キー解放版・手動単キー版の書き込み・読み戻し検証・MacでのUSB列挙まで確認しました。以下は実行済みの設定と再現手順です。実キーの試験結果は [validation.md](validation-history.md) に記録します。
 
-通常使用の入口は [導入手順](../getting-started.md) です。現在の通常版はSELECT→Tabの `sfc-keyboard` です。以下の最小HID・診断版の結果は開発履歴として区別します。
+通常使用の入口は [旧キーボード版の導入手順](../getting-started-keyboard.md) です。現在の通常版はSELECT→Tabの `sfc-keyboard` です。以下の最小HID・診断版の結果は開発履歴として区別します。
 
 ## 確認済みのサイズ
 

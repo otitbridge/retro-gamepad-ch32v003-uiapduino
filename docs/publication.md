@@ -2,15 +2,15 @@
 
 ## USBゲームパッド版
 
-| 知りたいこと | 資料 |
-| --- | --- |
-| SNES用・N64用ファームの選び方 | [README](../README.md) |
-| 配線、書き込み、iPhoneのDelta設定 | [導入手順](getting-started.md) |
-| macOSでのビルド | [ビルド詳細](build.md) |
-| 配布中のBINとハッシュ | [ゲームパッド版の配布対象](../releases/README.md#ゲームパッド版の配布対象) |
-| SafariでSFCのゲームパッド入力を確認 | [SFC入力テスト](https://otitbridge.github.io/snes-controller-uiapduino/sfc/) |
-| SafariでN64の入力を確認 | [N64入力テスト](https://otitbridge.github.io/snes-controller-uiapduino/n64/) |
-| 実機で確認した入力とゲーム操作 | [SNES版](development/gamepad-powera.md)・[N64版](development/n64-joybus.md) |
+| コントローラー | 配線・書き込み・Delta設定 | ブラウザ入力テスト |
+| --- | --- | --- |
+| SFC／SNES | [SFCの導入手順](getting-started-sfc.md) | [SFC](https://otitbridge.github.io/snes-controller-uiapduino/sfc/) |
+| N64 | [N64の導入手順](getting-started-n64.md) | [N64](https://otitbridge.github.io/snes-controller-uiapduino/n64/) |
+| ファミコン1P・2P | [ファミコンの導入手順](getting-started-famicom.md) | [ファミコン](https://otitbridge.github.io/snes-controller-uiapduino/famicom/) |
+| Wiiクラシック | [Wiiクラシックの導入手順](getting-started-wii.md) | [Wiiクラシック](https://otitbridge.github.io/snes-controller-uiapduino/wii/) |
+| ゲームキューブ | [ゲームキューブの導入手順](getting-started-gamecube.md) | [ゲームキューブ](https://otitbridge.github.io/snes-controller-uiapduino/gamecube/) |
+
+[macOSでのビルド](build.md)・[配布ファームウェア](../releases/README.md)・[実機検証と開発記録](development/README.md)
 
 ## 旧版のSNES USBキーボード
 
