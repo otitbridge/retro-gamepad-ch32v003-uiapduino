@@ -18,6 +18,8 @@
 | `gamecube` | スティック値をほぼそのまま送る比較元 |
 | `gamecube-diag` | USB開始前後のJoybus応答を調べる診断版 |
 | `gamecube-axis-trial` | 出力範囲と中央を補正した実機確認済みの試験版 |
+| `gamecube-trigger-trial` | Brake／AcceleratorにL・Rの深さを送る比較版 |
+| `gamecube-analog-trigger-trial` | iPhoneとDeltaで確認したL・Rアナログ比較版 |
 
 ```sh
 bash scripts/build_n64_usb_update.sh gamecube-axis-trial
@@ -26,8 +28,22 @@ python3 scripts/flash_n64_usb_update.py install --controller gamecube-axis-trial
 
 実機確認には基板のRESETで書き込み待機に入る手順を使った。
 
+## A＋B＋STARTによるUSB更新
+
+初回導入と更新非対応版からの移行では基板のRESETを使う。以降はGCのA＋B＋STARTだけを押したままMacにUSB接続し、約3秒保持して離す。Macに `UIAP Gamepad Update` が現れたら `python3 scripts/flash_n64_usb_update.py update --controller gamecube-axis-trial` で更新する。
+
+実機では、ゲームパッド領域の未使用部分に識別データを加えた試験用BINを書き込み、再度同じ操作で通常版に戻した。両方とも実書き込みが発生し、2周目で対象セクタがすべて一致した。書き戻し後にUSBを通常接続し直し、Macで `GameCube Wired` の中立値とAの押下・解放を確認した。
+
+## L・Rのアナログ出力
+
+`gamecube-trigger-trial` は深さをHIDのBrake／Acceleratorとして各4ビットで送った。Macでは左右独立の中間値と奥押しのデジタル入力を確認した。iPhoneのGameControllerProbeにはデジタル入力の0・1だけが現れた。
+
+`gamecube-analog-trigger-trial` はHID Button 7・8を各4ビットの段階値として宣言し、解放を0、奥押しを15で送る。iPhoneでは `GameCube Wired` が拡張ゲームパッド1台として認識され、左トリガーでは0.267・0.733、右トリガーでは0.667の中間値を記録した。左右とも奥押しで1、解放で0に戻り、片側の操作中は反対側が0だった。奥押しのクリックは同じトリガーの最大値として送る。
+
+DeltaのN64標準設定で『スマブラ』を試したところ、L・Rのどちらもクリック前にガードが始まり、奥まで押し込んでもガードが継続した。この試験では、ガードの挙動が押し込み量によって段階的に変わるかは判定していない。
+
+同じ比較版で、Aの攻撃、メインスティック下のしゃがみ、Cスティックのジャンプも引き続き動作した。
+
 ## 残件
 
-- L・Rの押し込み量をUSBで出力する場合の割り当てと実機確認。
-- ボタン操作によるファーム更新。
 - ブラウザ入力テスターと配布用の通常版。

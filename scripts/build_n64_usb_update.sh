@@ -10,6 +10,8 @@ case "$controller" in
   n64) sketch=n64_probe; cpp_mode=-DUIAP_N64_GAMEPAD=1; c_mode="$cpp_mode -DUIAP_UID_SERIAL=1" ;;
   gamecube) sketch=n64_probe; cpp_mode="-DUIAP_N64_GAMEPAD=1 -DUIAP_GAMECUBE_GAMEPAD=1"; c_mode="$cpp_mode -DUIAP_UID_SERIAL=1"; core=gamecube ;;
   gamecube-axis-trial) sketch=n64_probe; cpp_mode="-DUIAP_N64_GAMEPAD=1 -DUIAP_GAMECUBE_GAMEPAD=1 -DUIAP_GAMECUBE_AXIS_TRIAL=1"; c_mode="$cpp_mode -DUIAP_UID_SERIAL=1"; core=gamecube ;;
+  gamecube-trigger-trial) sketch=n64_probe; cpp_mode="-DUIAP_N64_GAMEPAD=1 -DUIAP_GAMECUBE_GAMEPAD=1 -DUIAP_GAMECUBE_AXIS_TRIAL=1 -DUIAP_GAMECUBE_TRIGGER_TRIAL=1"; c_mode="$cpp_mode -DUIAP_UID_SERIAL=1"; core=gamecube ;;
+  gamecube-analog-trigger-trial) sketch=n64_probe; cpp_mode="-DUIAP_N64_GAMEPAD=1 -DUIAP_GAMECUBE_GAMEPAD=1 -DUIAP_GAMECUBE_AXIS_TRIAL=1 -DUIAP_GAMECUBE_ANALOG_TRIGGER_TRIAL=1"; c_mode="$cpp_mode -DUIAP_UID_SERIAL=1"; core=gamecube ;;
   gamecube-diag) sketch=n64_probe; cpp_mode="-DUIAP_N64_GAMEPAD=1 -DUIAP_GAMECUBE_GAMEPAD=1 -DUIAP_GAMECUBE_DIAGNOSTIC=1"; c_mode="$cpp_mode -DUIAP_UID_SERIAL=1"; core=gamecube ;;
   sfc) sketch=snes_controller; cpp_mode=-DSNES_SFC_GAMEPAD=1; c_mode=-DUIAP_UID_SERIAL=1 ;;
   wii-select-trial) sketch=wii_classic_probe; cpp_mode=-DUIAP_WII_SELECT_TRIAL=1; c_mode=-DUIAP_UID_SERIAL=1; core=wii ;;
@@ -20,7 +22,7 @@ case "$controller" in
   famicom-mic-l3) sketch=snes_controller; cpp_mode="-DSNES_SFC_GAMEPAD=1 -DUIAP_FAMICOM_1P=1 -DUIAP_FAMICOM_MIC_PROBE=1 -DUIAP_FAMICOM_MIC_L3=1"; c_mode=-DUIAP_UID_SERIAL=1; core=famicom ;;
   famicom) sketch=snes_controller; cpp_mode="-DSNES_SFC_GAMEPAD=1 -DUIAP_FAMICOM_1P=1"; c_mode=-DUIAP_UID_SERIAL=1; core=famicom ;;
   wii) sketch=wii_classic_probe; cpp_mode=; c_mode=-DUIAP_UID_SERIAL=1; core=wii ;;
-  *) echo "Expected n64, gamecube, gamecube-axis-trial, gamecube-diag, sfc, famicom, famicom-mic-probe, famicom-mic-l3, wii, wii-select-trial, wii-trigger-probe, wii-trigger-hid or wii-home-trial" >&2; exit 2 ;;
+  *) echo "Expected n64, gamecube, gamecube-axis-trial, gamecube-trigger-trial, gamecube-analog-trigger-trial, gamecube-diag, sfc, famicom, famicom-mic-probe, famicom-mic-l3, wii, wii-select-trial, wii-trigger-probe, wii-trigger-hid or wii-home-trial" >&2; exit 2 ;;
 esac
 out="$project/.local/build/$controller-usb-update"
 cache="$project/.local/upstream"

@@ -9,7 +9,7 @@ import subprocess
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("install", "update"))
-    parser.add_argument("--controller", choices=("n64", "gamecube", "gamecube-axis-trial", "gamecube-diag", "sfc", "famicom", "famicom-mic-probe", "famicom-mic-l3", "wii", "wii-select-trial", "wii-trigger-probe", "wii-trigger-hid", "wii-home-trial"), default="n64")
+    parser.add_argument("--controller", choices=("n64", "gamecube", "gamecube-axis-trial", "gamecube-trigger-trial", "gamecube-analog-trigger-trial", "gamecube-diag", "sfc", "famicom", "famicom-mic-probe", "famicom-mic-l3", "wii", "wii-select-trial", "wii-trigger-probe", "wii-trigger-hid", "wii-home-trial"), default="n64")
     args = parser.parse_args()
     mode, controller = args.mode, args.controller
     root = Path(__file__).resolve().parents[1]
