@@ -33,18 +33,22 @@ void joybusBegin() {
                   ((GPIO_CNF_OUT_OD | GPIO_Speed_10MHz) << shift);
 }
 
-uint8_t joybusPoll(uint8_t data[4]) {
+namespace {
+template<unsigned TxBytes, unsigned RxBytes>
+uint8_t exchange(const uint8_t (&command)[TxBytes], uint8_t* data) {
+  constexpr unsigned txBits = TxBytes * 8, rxBits = RxBytes * 8;
   if (!(GPIOC->INDR & kPin)) return JoybusIdleLow;
-  // Send 0x01 MSB first, followed by the one-microsecond stop pulse.
+  // Send the command MSB first, followed by the one-microsecond stop pulse.
   // Leave the software USB interrupt enabled. Discard interrupted transactions.
   uint32_t start = ticks();
-  for (unsigned i = 0; i < 9; ++i) {
+  for (unsigned i = 0; i <= txBits; ++i) {
     GPIOC->BCR = kPin;
-    unsigned low = (i < 7 ? 3 : 1) * kTicksPerUs;
+    const bool bit = i == txBits || (command[i / 8] & (0x80u >> (i % 8)));
+    unsigned low = (bit ? 1 : 3) * kTicksPerUs;
     waitUntil(start + low);
     GPIOC->BSHR = kPin;
     if (ticks() - start > low + kTicksPerUs / 2) return JoybusTxReleaseLate;
-    if (i < 8) {
+    if (i < txBits) {
       start += 4 * kTicksPerUs;
       waitUntil(start);
       if (ticks() - start > kTicksPerUs / 2) return JoybusTxNextBitLate;
@@ -52,14 +56,14 @@ uint8_t joybusPoll(uint8_t data[4]) {
   }
   uint32_t high, falling;
   if (!waitLevel<true>(ticks(), 2 * kTicksPerUs, high)) return JoybusTurnaroundLow;
-  if (!waitLevel<false>(high, 16 * kTicksPerUs, falling)) return JoybusNoReply;
+  if (!waitLevel<false>(high, (RxBytes == 8 ? 32 : 16) * kTicksPerUs, falling)) return JoybusNoReply;
 
   // Capture edge timestamps first; decode after the controller's stop bit.
-  uint16_t widths[33];
-  for (unsigned i = 0; i < 33; ++i) {
+  uint16_t widths[rxBits + 1];
+  for (unsigned i = 0; i <= rxBits; ++i) {
     if (!waitLevel<true>(falling, 5 * kTicksPerUs, high)) return JoybusRxRiseTimeout;
     widths[i] = high - falling;
-    if (i < 32) {
+    if (i < rxBits) {
       uint32_t next;
       if (!waitLevel<false>(high, 5 * kTicksPerUs, next)) return JoybusRxFallTimeout;
       unsigned period = next - falling;
@@ -67,10 +71,26 @@ uint8_t joybusPoll(uint8_t data[4]) {
       falling = next;
     }
   }
-  for (unsigned i = 0; i < 33; ++i) {
+  for (unsigned i = 0; i <= rxBits; ++i) {
     if (widths[i] < kTicksPerUs / 3 || widths[i] > 4 * kTicksPerUs) return JoybusRxLowWidth;
   }
-  for (unsigned i = 0; i < 32; ++i)
+  for (unsigned i = 0; i < rxBits; ++i) {
+    if (i % 8 == 0) data[i / 8] = 0;
     data[i / 8] = (data[i / 8] << 1) | (widths[i] < 2 * kTicksPerUs);
+  }
   return JoybusOk;
 }
+
+}  // namespace
+
+uint8_t joybusPoll(uint8_t data[4]) {
+  static constexpr uint8_t command[] = {0x01};
+  return exchange<sizeof(command), 4>(command, data);
+}
+
+#ifdef UIAP_GAMECUBE_GAMEPAD
+uint8_t joybusPollGameCube(uint8_t data[8]) {
+  static constexpr uint8_t command[] = {0x40, 0x03, 0x00};
+  return exchange<sizeof(command), 8>(command, data);
+}
+#endif

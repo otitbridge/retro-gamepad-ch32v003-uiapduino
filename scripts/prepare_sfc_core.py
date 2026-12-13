@@ -20,7 +20,7 @@ def files(directory):
 
 
 def main(profile='sfc'):
-    if profile not in ('sfc', 'gamepad', 'gamepad-transport', 'gamepad-dpad', 'gamepad-powera', 'gamepad-wii', 'gamepad-famicom'):
+    if profile not in ('sfc', 'gamepad', 'gamepad-transport', 'gamepad-dpad', 'gamepad-powera', 'gamepad-wii', 'gamepad-famicom', 'gamepad-gamecube'):
         raise ValueError('Unknown core profile')
     root = Path(__file__).resolve().parent.parent
     subprocess.run(['python3', str(root / 'scripts/verify_arduino_core.py')], check=True)
@@ -34,17 +34,19 @@ def main(profile='sfc'):
     manifest_path = root / f'.local/{profile}-core-manifest.json'
     permitted = {Path('cores/arduino/uiapusb.c'), Path('cores/arduino/uiapusb.h'),
                  Path('cores/arduino/usb_config.h')}
-    if profile in ('gamepad', 'gamepad-transport', 'gamepad-dpad', 'gamepad-powera', 'gamepad-wii', 'gamepad-famicom'):
+    if profile in ('gamepad', 'gamepad-transport', 'gamepad-dpad', 'gamepad-powera', 'gamepad-wii', 'gamepad-famicom', 'gamepad-gamecube'):
         patches = [root / 'patches/uiap-1.2.15-gamepad.patch']
         permitted.add(Path('boards.txt'))
-        if profile in ('gamepad-transport', 'gamepad-dpad', 'gamepad-powera', 'gamepad-wii', 'gamepad-famicom'):
+        if profile in ('gamepad-transport', 'gamepad-dpad', 'gamepad-powera', 'gamepad-wii', 'gamepad-famicom', 'gamepad-gamecube'):
             patches.append(root / 'patches/uiap-1.2.15-gamepad-transport.patch')
         if profile == 'gamepad-dpad':
             patches.append(root / 'patches/uiap-1.2.15-gamepad-dpad.patch')
 
-        if profile in ('gamepad-powera', 'gamepad-wii', 'gamepad-famicom'):
+        if profile in ('gamepad-powera', 'gamepad-wii', 'gamepad-famicom', 'gamepad-gamecube'):
             patches.append(root / 'patches/uiap-1.2.15-gamepad-powera.patch')
             patches.append(root / 'patches/uiap-1.2.15-gamepad-uid.patch')
+        if profile == 'gamepad-gamecube':
+            patches.append(root / 'patches/uiap-1.2.15-gamepad-gamecube.patch')
         if profile == 'gamepad-famicom':
             patches.append(root / 'patches/uiap-1.2.15-gamepad-famicom.patch')
 

@@ -5,14 +5,21 @@
 #ifdef UIAP_N64_GAMEPAD
 extern "C" void n64PublishNeutral(void);
 extern "C" void n64GamepadPoll(void);
+#ifdef UIAP_GAMECUBE_DIAGNOSTIC
+extern "C" void gameCubeCheckBeforeUsb(void);
+#endif
 
-#ifdef UIAP_UPDATE_CRC32
+#if defined(UIAP_UPDATE_CRC32) && !defined(UIAP_GAMECUBE_GAMEPAD)
 void n64CheckUsbUpdate();
 #endif
 
 void setup() {
   joybusBegin();
-#ifdef UIAP_UPDATE_CRC32
+#ifdef UIAP_GAMECUBE_DIAGNOSTIC
+  delay(100);
+  gameCubeCheckBeforeUsb();
+#endif
+#if defined(UIAP_UPDATE_CRC32) && !defined(UIAP_GAMECUBE_GAMEPAD)
   n64CheckUsbUpdate();
 #endif
   n64PublishNeutral();

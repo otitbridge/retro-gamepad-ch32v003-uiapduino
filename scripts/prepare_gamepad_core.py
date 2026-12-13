@@ -13,5 +13,6 @@ if __name__ == '__main__':
     group.add_argument('--powera', action='store_true', help='prepare the SFC wired gamepad core')
     group.add_argument('--wii', action='store_true', help='prepare the Wii Classic gamepad core')
     group.add_argument('--famicom', action='store_true', help='prepare the Famicom gamepad core')
+    group.add_argument('--gamecube', action='store_true', help='prepare the GameCube gamepad core')
     args = parser.parse_args()
-    main('gamepad-famicom' if args.famicom else 'gamepad-wii' if args.wii else 'gamepad-powera' if args.powera else 'gamepad-dpad' if args.dpad else 'gamepad-transport' if args.transport else 'gamepad')
+    main('gamepad-gamecube' if args.gamecube else 'gamepad-famicom' if args.famicom else 'gamepad-wii' if args.wii else 'gamepad-powera' if args.powera else 'gamepad-dpad' if args.dpad else 'gamepad-transport' if args.transport else 'gamepad')

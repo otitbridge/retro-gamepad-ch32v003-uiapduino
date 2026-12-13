@@ -20,3 +20,10 @@ enum JoybusStatus {
 extern "C"
 #endif
 uint8_t joybusPoll(uint8_t data[4]);
+
+#ifdef UIAP_GAMECUBE_GAMEPAD
+#ifdef __cplusplus
+extern "C"
+#endif
+uint8_t joybusPollGameCube(uint8_t data[8]);
+#endif

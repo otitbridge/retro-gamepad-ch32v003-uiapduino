@@ -1,0 +1,15 @@
+--- a/cores/arduino/usb_config.h
++++ b/cores/arduino/usb_config.h
+@@ -54,9 +54,9 @@
+     7, 5, 0x81, 3, 8, 0, 10,    // EP1 IN, 8 bytes, low-speed 10 ms
+ };
+ #define STR_MANUFACTURER u"UIAP"
+-#ifdef UIAP_N64_GAMEPAD
+-#define STR_PRODUCT      u"N64 Switch Wired"
+-#define STR_SERIAL       u"UIAPN6401"
++#ifdef UIAP_GAMECUBE_GAMEPAD
++#define STR_PRODUCT      u"GameCube Wired"
++#define STR_SERIAL       u"UIAPGC001"
+ #else
+ #define STR_PRODUCT      u"SNES Switch Wired"
+ #define STR_SERIAL       u"UIAPSNES01"
