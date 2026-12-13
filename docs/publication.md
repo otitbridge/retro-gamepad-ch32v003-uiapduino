@@ -4,11 +4,11 @@
 
 | コントローラー | 配線・書き込み・Delta設定 | ブラウザ入力テスト |
 | --- | --- | --- |
-| SFC／SNES | [SFCの導入手順](getting-started-sfc.md) | [SFC](https://otitbridge.github.io/snes-controller-uiapduino/sfc/) |
-| N64 | [N64の導入手順](getting-started-n64.md) | [N64](https://otitbridge.github.io/snes-controller-uiapduino/n64/) |
-| ファミコン1P・2P | [ファミコンの導入手順](getting-started-famicom.md) | [ファミコン](https://otitbridge.github.io/snes-controller-uiapduino/famicom/) |
-| Wiiクラシック | [Wiiクラシックの導入手順](getting-started-wii.md) | [Wiiクラシック](https://otitbridge.github.io/snes-controller-uiapduino/wii/) |
-| ゲームキューブ | [ゲームキューブの導入手順](getting-started-gamecube.md) | [ゲームキューブ](https://otitbridge.github.io/snes-controller-uiapduino/gamecube/) |
+| SFC／SNES | [SFCの導入手順](getting-started-sfc.md) | [SFC](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/sfc/) |
+| N64 | [N64の導入手順](getting-started-n64.md) | [N64](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/n64/) |
+| ファミコン1P・2P | [ファミコンの導入手順](getting-started-famicom.md) | [ファミコン](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/famicom/) |
+| Wiiクラシック | [Wiiクラシックの導入手順](getting-started-wii.md) | [Wiiクラシック](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/wii/) |
+| ゲームキューブ | [ゲームキューブの導入手順](getting-started-gamecube.md) | [ゲームキューブ](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/gamecube/) |
 
 [macOSでのビルド](build.md)・[配布ファームウェア](../releases/README.md)・[実機検証と開発記録](development/README.md)
 
@@ -16,7 +16,7 @@
 
 | 知りたいこと | 資料 |
 | --- | --- |
-| インストール不要の入力確認 | [ブラウザ試験画面](https://otitbridge.github.io/snes-controller-uiapduino/) |
+| インストール不要の入力確認 | [ブラウザ試験画面](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/) |
 | 必要な部品と内蔵用の収納構成 | [部品と構成](hardware.md) |
 | 5本の配線と端子番号 | [配線](wiring.md) |
 | 配布バイナリ、ビルド・Delta設定・内蔵後の確認 | [導入手順](getting-started-keyboard.md) |
@@ -39,7 +39,7 @@
 
 ## 旧キーボード版の配布物
 
-[GitHub Releases](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v1.0.0)で、通常版BINと導入用ZIPを配布します。ZIPには手順・照合用ハッシュ・書き込みツール取得スクリプト・プロジェクトソース・上流コア・ライセンスを含みます。書き込みツール本体は上流から取得します。
+[GitHub Releases](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v1.0.0)で、通常版BINと導入用ZIPを配布します。ZIPには手順・照合用ハッシュ・書き込みツール取得スクリプト・プロジェクトソース・上流コア・ライセンスを含みます。書き込みツール本体は上流から取得します。
 
 利用者は[配布版の手順](../releases/v1.0.0/README.md)、更新する開発者は[リリース作成手順](../releases/README.md)を参照してください。ローカルのビルド成果物全体をGitへ追加する運用にはしていません。
 

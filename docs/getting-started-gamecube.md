@@ -4,7 +4,7 @@
 
 純正の有線ゲームキューブコントローラーをUIAPduino Pro Micro CH32V003 V1.4に接続します。書き込みにはMac、Python 3、データ通信対応のUSBケーブルを使います。
 
-[v2.4.0の配布ページ](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.4.0)から配布ZIPを取得します。 `gamecube-install.bin` と `gamecube-update.bin` を使います。
+[v2.4.0の配布ページ](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.4.0)から配布ZIPを取得します。 `gamecube-install.bin` と `gamecube-update.bin` を使います。
 
 ## 配線
 
@@ -54,6 +54,6 @@ python3 scripts/flash_n64_usb_update.py update --controller gamecube
 
 全ボタンを離し、両スティックを中央に置いて、基板のRESETを押さずにiPhoneへUSB接続します。Deltaの **Settings → Controllers → Player 1** で `GameCube Wired` を選びます。
 
-公開テスターを開き、物理Aを押して離します。12入力、メインスティックとCスティック、L・Rの押し込み量を確認できます。[入力テスター](https://otitbridge.github.io/snes-controller-uiapduino/gamecube/)
+公開テスターを開き、物理Aを押して離します。12入力、メインスティックとCスティック、L・Rの押し込み量を確認できます。[入力テスター](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/gamecube/)
 
 DeltaのN64版『スマブラ』では、L・Rがクリック前からガードに反応することを確認済みです。

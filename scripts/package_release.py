@@ -40,7 +40,7 @@ def main():
 
     commit = git('rev-parse', 'HEAD').decode().strip()
     manifest['source_commit'] = commit
-    manifest['source_url'] = 'https://github.com/otitbridge/snes-controller-uiapduino/tree/' + commit
+    manifest['source_url'] = 'https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/tree/' + commit
     files = {
         manifest['filename']: firmware,
         'README.md': tracked('releases/v1.0.0/README.md'),

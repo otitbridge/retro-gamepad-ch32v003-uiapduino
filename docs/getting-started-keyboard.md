@@ -6,7 +6,7 @@
 
 ### 配布バイナリを使う（推奨）
 
-[GitHub Releases](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v1.0.0)から`snes-controller-uiapduino-v1.0.0.zip`を取得し、展開してください。クローン・Arduino CLI・コンパイラは不要です。
+[GitHub Releases](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v1.0.0)から`snes-controller-uiapduino-v1.0.0.zip`を取得し、展開してください。クローン・Arduino CLI・コンパイラは不要です。
 
 [配布版の手順](../releases/v1.0.0/README.md)でファイルの照合、uiapflashの準備、配線確認、書き込みを行います。macOS用の単体ツールを使用し、Apple SiliconでもRosettaは不要です。書き込み後は、この文書の[4. Macで入力を確認する](#4-macで入力を確認する)へ進んでください。
 
@@ -67,7 +67,7 @@ shasum -a 256 .local/build/sfc-keyboard/snes_controller.ino.bin
 
 ## 4. Macで入力を確認する
 
-手軽に確認する場合は [公開の入力確認画面](https://otitbridge.github.io/snes-controller-uiapduino/) を開きます。ローカルサーバーは不要です。全ボタンを離して通常接続し、「記録を消して開始」を押してから全12ボタンを確認してください。入力ログの外部送信はなく、保存する場合は「ログをダウンロード」を押します。iPhone／iPadでも同じ画面を利用できますが、ブラウザでの結果とDeltaのゲーム操作確認は別に行います。
+手軽に確認する場合は [公開の入力確認画面](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/) を開きます。ローカルサーバーは不要です。全ボタンを離して通常接続し、「記録を消して開始」を押してから全12ボタンを確認してください。入力ログの外部送信はなく、保存する場合は「ログをダウンロード」を押します。iPhone／iPadでも同じ画面を利用できますが、ブラウザでの結果とDeltaのゲーム操作確認は別に行います。
 
 ### Mac内にログを自動保存する場合
 

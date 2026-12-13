@@ -3,7 +3,7 @@
 - 作成日：2026-11-10（日本時間）
 - 所有者：otitbridge
 - 文書の位置づけ：実装前の引き継ぎ仕様・検証計画。完成版READMEではない。
-- リポジトリ：<https://github.com/otitbridge/snes-controller-uiapduino>
+- リポジトリ：<https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino>
 - 既存プロジェクト：<https://github.com/otitbridge/snes-controller-m5stick-s3>
 
 > **今回の開発は、すでに動作しているM5StickS3版の小型化・コントローラー内蔵化である。**

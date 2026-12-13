@@ -27,7 +27,7 @@ bash setup_uiapflash.sh
 
 スクリプトは上流のuiapflash 1.0.0を取得し、配布アーカイブと実行ファイルのSHA-256を照合して`.local/uiapflash/`へ配置します。Apple Silicon／Intel両対応で、Rosettaは不要です。まだ基板への書き込みは行いません。macOSでこの手順を確認しており、Windows／Linux用の導入手順は本リリースには含めていません。
 
-3. USBを外し、[配線表](https://github.com/otitbridge/snes-controller-uiapduino/blob/v1.0.0/docs/wiring.md#接続表)を確認します。SFCの5本の配線はそのままで構いません。診断用の「7」「8」「9」―GNDジャンパ線がある場合は取り外してください。
+3. USBを外し、[配線表](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/blob/v1.0.0/docs/wiring.md#接続表)を確認します。SFCの5本の配線はそのままで構いません。診断用の「7」「8」「9」―GNDジャンパ線がある場合は取り外してください。
 4. 全ボタンを離し、RESETを押しながらMacへUSB接続し、接続直後にRESETを離します。
 5. 次のコマンドで、対象の書き込みモードが1台だけ表示されることを確認します。
 
@@ -46,13 +46,13 @@ bash setup_uiapflash.sh
 
 読み戻し検証・アプリ起動の成功を確認します。BINは5,496バイト、書き込み時のパディング込みでは5,504バイトです。ブートローダを書き換える手順ではありません。通信エラーが出た場合は成功と扱わず、対象とBINを再確認して書き込みモードから再試行します。
 
-7. 全ボタンを離し、[入力確認画面](https://otitbridge.github.io/snes-controller-uiapduino/)で12ボタンを確認します。その後は[Deltaの設定と使い方](https://github.com/otitbridge/snes-controller-uiapduino/blob/v1.0.0/docs/getting-started.md#5-iphoneipadのdeltaへ接続する)に従います。
+7. 全ボタンを離し、[入力確認画面](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/)で12ボタンを確認します。その後は[Deltaの設定と使い方](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/blob/v1.0.0/docs/getting-started.md#5-iphoneipadのdeltaへ接続する)に従います。
 
 ## 確認範囲と制約
 
-このBINはMacで12入力・長押し・部分解放・6キー超過からの復帰を確認済みです。iPhone／iPadのDeltaでGBAの操作を確認しています。詳細は[検証結果](https://github.com/otitbridge/snes-controller-uiapduino/blob/v1.0.0/docs/validation.md)を参照してください。SNES実ゲームでの確認は未実施です。
+このBINはMacで12入力・長押し・部分解放・6キー超過からの復帰を確認済みです。iPhone／iPadのDeltaでGBAの操作を確認しています。詳細は[検証結果](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/blob/v1.0.0/docs/validation.md)を参照してください。SNES実ゲームでの確認は未実施です。
 
-接続前・ロック前・アプリ切り替え前は全ボタンを離してください。Deltaでは接続時から保持したボタンに押し直しが必要な場合があり、ロック中に離した入力が復帰後も残る事例があります。[既知の制約](https://github.com/otitbridge/snes-controller-uiapduino/blob/v1.0.0/docs/known-issues.md)は継続しています。ゲームパッド方式のファームウェアはこのリリースに含めていません。
+接続前・ロック前・アプリ切り替え前は全ボタンを離してください。Deltaでは接続時から保持したボタンに押し直しが必要な場合があり、ロック中に離した入力が復帰後も残る事例があります。[既知の制約](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/blob/v1.0.0/docs/known-issues.md)は継続しています。ゲームパッド方式のファームウェアはこのリリースに含めていません。
 
 ## ソースから再ビルドする
 

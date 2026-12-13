@@ -4,7 +4,7 @@
 
 純正の有線N64コントローラーをUIAPduino Pro Micro CH32V003 V1.4に接続します。書き込みにはMac、Python 3、データ通信対応のUSBケーブルを使います。
 
-[v2.1.0の配布ページ](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.1.0)から `uiap-gamepads-v2.1.0.zip` を取得します。 N64用の `n64-install.bin` と `n64-update.bin` を使います。
+[v2.1.0の配布ページ](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.1.0)から `uiap-gamepads-v2.1.0.zip` を取得します。 N64用の `n64-install.bin` と `n64-update.bin` を使います。
 
 ## 配線
 
@@ -49,6 +49,6 @@ python3 scripts/flash_n64_usb_update.py update --controller n64
 
 全ボタンを離し、3Dスティックを中央に置いて、基板のRESETを押さずにiPhoneへUSB接続します。Deltaの **Settings → Controllers → Player 1** で `N64 Switch Wired` を選びます。
 
-公開テスターを開き、物理Aを押して離します。14ボタンと3Dスティックの傾きを確認できます。[入力テスター](https://otitbridge.github.io/snes-controller-uiapduino/n64/)
+公開テスターを開き、物理Aを押して離します。14ボタンと3Dスティックの傾きを確認できます。[入力テスター](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/n64/)
 
 DeltaのN64標準割り当てでは、3Dスティックは左スティック、黄色のCボタン4方向は右スティックの各方向として届きます。

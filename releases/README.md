@@ -2,7 +2,7 @@
 
 ## ゲームパッド版の配布対象
 
-[v2.1.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.1.0)のZIPにはSFCとN64それぞれの初回用（install）と更新用（update）が入っています。[SFCの導入手順](../docs/getting-started-sfc.md)・[N64の導入手順](../docs/getting-started-n64.md)
+[v2.1.0](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.1.0)のZIPにはSFCとN64それぞれの初回用（install）と更新用（update）が入っています。[SFCの導入手順](../docs/getting-started-sfc.md)・[N64の導入手順](../docs/getting-started-n64.md)
 
 | BIN | バイト数 | SHA-256 |
 |---|---:|---|
@@ -13,7 +13,7 @@
 
 ## Wiiクラシック版 v2.2.0
 
-`bash scripts/build_n64_usb_update.sh wii` で `.local/build/wii-usb-update/` に通常版の `wii-install.bin` と `wii-update.bin` を作成します。[Wiiクラシック版のリリース](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.2.0)のZIPにはこの2本、`SHA256SUMS`、[Wii版の導入・更新手順](../docs/getting-started-wii.md)、書き込み用スクリプト、ライセンス資料を同梱します。比較版のBINは対象外です。
+`bash scripts/build_n64_usb_update.sh wii` で `.local/build/wii-usb-update/` に通常版の `wii-install.bin` と `wii-update.bin` を作成します。[Wiiクラシック版のリリース](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.2.0)のZIPにはこの2本、`SHA256SUMS`、[Wii版の導入・更新手順](../docs/getting-started-wii.md)、書き込み用スクリプト、ライセンス資料を同梱します。比較版のBINは対象外です。
 
 ## ファミコン版 v2.3.0（プレビュー）
 
@@ -24,15 +24,15 @@ bash scripts/build_n64_usb_update.sh famicom
 bash scripts/build_n64_usb_update.sh famicom-mic-l3
 ```
 
-[GitHub Releases](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.3.0)
+[GitHub Releases](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.3.0)
 
 ## ゲームキューブ版 v2.4.0
 
-`bash scripts/build_n64_usb_update.sh gamecube` で、初回導入用 `gamecube-install.bin` と更新用 `gamecube-update.bin` を生成する。検証済みの `gamecube-analog-trigger-trial` と同じビルド設定を使用する。[v2.4.0の配布ZIP](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.4.0)にはBIN、書き込みスクリプト、チェックサム、ソースとライセンス資料を同梱する。[ゲームキューブ版の配線・書き込み手順](../docs/getting-started-gamecube.md)
+`bash scripts/build_n64_usb_update.sh gamecube` で、初回導入用 `gamecube-install.bin` と更新用 `gamecube-update.bin` を生成する。検証済みの `gamecube-analog-trigger-trial` と同じビルド設定を使用する。[v2.4.0の配布ZIP](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.4.0)にはBIN、書き込みスクリプト、チェックサム、ソースとライセンス資料を同梱する。[ゲームキューブ版の配線・書き込み手順](../docs/getting-started-gamecube.md)
 
 ## 旧版 v1.0.0 の再生成
 
-以下はSNES USBキーボード版の配布記録です。[公開済みのv1.0.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v1.0.0)・[利用者向けの書き込み手順](v1.0.0/README.md)
+以下はSNES USBキーボード版の配布記録です。[公開済みのv1.0.0](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v1.0.0)・[利用者向けの書き込み手順](v1.0.0/README.md)
 
 1. `v1.0.0`タグのコミットで、通常版を再ビルドします。
 2. `v1.0.0/manifest.json`の5,496バイト・SHA-256と一致することを確認します。ファームウェアを変更した場合は別の版として実機確認し、この版のBINを差し替えません。

@@ -91,7 +91,7 @@ Tab通常版を搭載した内蔵構成について、以下を確認してい�
 
 ## 公開ページでの実機確認
 
-2026-11-11、[公開の入力確認画面](https://otitbridge.github.io/snes-controller-uiapduino/) をMac・iPhone・iPadで開き、実物のSFCコントローラーで問題なく使えることを確認しています。実機操作者の報告に基づく結果です。
+2026-11-11、[公開の入力確認画面](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/) をMac・iPhone・iPadで開き、実物のSFCコントローラーで問題なく使えることを確認しています。実機操作者の報告に基づく結果です。
 
 対象ページは `6b8c547` で公開したSFC配置の12ボタン用画面です。[確認記録](evidence/public-probe-validation-2026-11-11.json) を参照してください。
 

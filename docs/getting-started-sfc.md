@@ -4,7 +4,7 @@
 
 純正の有線SFC／SNESコントローラーをUIAPduino Pro Micro CH32V003 V1.4に接続します。書き込みにはMac、Python 3、データ通信対応のUSBケーブルを使います。
 
-[v2.1.0の配布ページ](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.1.0)から `uiap-gamepads-v2.1.0.zip` を取得します。 SFC用の `sfc-install.bin` と `sfc-update.bin` を使います。
+[v2.1.0の配布ページ](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.1.0)から `uiap-gamepads-v2.1.0.zip` を取得します。 SFC用の `sfc-install.bin` と `sfc-update.bin` を使います。
 
 ## 配線
 
@@ -51,6 +51,6 @@ python3 scripts/flash_n64_usb_update.py update --controller sfc
 
 全ボタンを離し、基板のRESETを押さずにiPhoneへUSB接続します。Deltaの **Settings → Controllers → Player 1** で `SNES Switch Wired` を選びます。
 
-公開テスターを開き、物理Aを押して離します。十字キーを含む12入力を確認できます。[入力テスター](https://otitbridge.github.io/snes-controller-uiapduino/sfc/)
+公開テスターを開き、物理Aを押して離します。十字キーを含む12入力を確認できます。[入力テスター](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/sfc/)
 
 旧版のUSBキーボードを使う場合は、[旧キーボード版の導入手順](getting-started-keyboard.md)を参照してください。

@@ -67,7 +67,7 @@ bash scripts/build_firmware.sh sfc-keyboard
 
 ## Macでのキー操作確認
 
-[公開の入力確認画面](https://otitbridge.github.io/snes-controller-uiapduino/) でも、以下の操作を確認できます。公開版はブラウザ内に記録を保持し、JSONL形式でダウンロードします。全件を残す場合は、記録を消す・ページを閉じる前に保存してください。
+[公開の入力確認画面](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/) でも、以下の操作を確認できます。公開版はブラウザ内に記録を保持し、JSONL形式でダウンロードします。全件を残す場合は、記録を消す・ページを閉じる前に保存してください。
 
 通常版を書き込んだ基板を、全ボタンを離してMacへ通常接続します。RESETは押しません。新しいログ名で記録画面を起動します。
 

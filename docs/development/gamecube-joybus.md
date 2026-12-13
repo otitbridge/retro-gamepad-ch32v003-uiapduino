@@ -50,11 +50,11 @@ DeltaのN64標準設定で『スマブラ』を試したところ、L・Rのど�
 GCの12デジタル入力の押下・解放、メインスティックとCスティックの位置、L・Rの押し込み量を表示する。MacとiPhoneのSafariで実機入力を確認した。MacではL・Rともブラウザの数値が0から約0.7まで増えた一方、バーの変化が見えないとの報告があった。同時取得したHIDログでは両側とも0〜11の段階値が届いた。公開ページではバーの変化が見えないとの報告があったため、各トリガーに専用の表示行を取り、入力値に比例して左端から幅が変わるSVGの長方形で表示する方式に変更した。[テスターのソース](../../_site/gamecube/index.html)
 
 
-修正版の公開ページで、MacとiPhoneの両方でトリガーバーを含む動作に問題がないことを実機確認した。[公開入力テスター](https://otitbridge.github.io/snes-controller-uiapduino/gamecube/)
+修正版の公開ページで、MacとiPhoneの両方でトリガーバーを含む動作に問題がないことを実機確認した。[公開入力テスター](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/gamecube/)
 
 ## 配布
 
-実機確認済みのアナログトリガー比較版と同一のBINを v2.4.0 として配布する。[導入手順](../getting-started-gamecube.md)・[GitHub Releases](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.4.0)
+実機確認済みのアナログトリガー比較版と同一のBINを v2.4.0 として配布する。[導入手順](../getting-started-gamecube.md)・[GitHub Releases](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.4.0)
 
 ## 残件
 

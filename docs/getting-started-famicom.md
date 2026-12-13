@@ -4,7 +4,7 @@
 
 純正の有線ファミコン1P・2PコントローラーをUIAPduino Pro Micro CH32V003 V1.4に接続します。書き込みにはMac、Python 3、データ通信対応のUSBケーブルを使います。
 
-[v2.3.0プレビューの配布ページ](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.3.0)から配布ZIPを取得します。 1Pは `famicom-install.bin` と `famicom-update.bin`、2Pは `famicom-mic-l3-install.bin` と `famicom-mic-l3-update.bin` を使います。
+[v2.3.0プレビューの配布ページ](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.3.0)から配布ZIPを取得します。 1Pは `famicom-install.bin` と `famicom-update.bin`、2Pは `famicom-mic-l3-install.bin` と `famicom-mic-l3-update.bin` を使います。
 
 ## 配線
 
@@ -79,6 +79,6 @@ A＋B更新に対応する前の2P試験版から移行するときは、RESET�
 
 2台を使う場合はPlayer 1とPlayer 2にそれぞれ割り当てます。同じiPhoneのDeltaで独立して操作できることを確認済みです。
 
-公開テスターを開き、物理Aを押して離します。1P・2Pのボタン入力と2Pのマイクの反応を確認できます。[入力テスター](https://otitbridge.github.io/snes-controller-uiapduino/famicom/)
+公開テスターを開き、物理Aを押して離します。1P・2Pのボタン入力と2Pのマイクの反応を確認できます。[入力テスター](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/famicom/)
 
 2Pのマイクは発声をL3として送り、RetroArchではボタン14として検出されました。周囲の音で短い入力が出る場合があります。Nestopia UEでのゲーム内動作は未確認です。

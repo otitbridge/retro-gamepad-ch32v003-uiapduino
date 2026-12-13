@@ -12,11 +12,11 @@ The release ZIPs include prebuilt BINs for initial installation and subsequent u
 
 | Controller | Firmware release | Setup guide | Browser input tester |
 | --- | --- | --- | --- |
-| Famicom 1P and 2P | [v2.3.0 preview](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.3.0) | [Famicom (Japanese)](docs/getting-started-famicom.md) | [Famicom tester](https://otitbridge.github.io/snes-controller-uiapduino/famicom/) |
-| SNES / Super Famicom | [v2.1.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.1.0) | [SNES (Japanese)](docs/getting-started-sfc.md) | [SNES tester](https://otitbridge.github.io/snes-controller-uiapduino/sfc/) |
-| Nintendo 64 | [v2.1.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.1.0) | [N64 (Japanese)](docs/getting-started-n64.md) | [N64 tester](https://otitbridge.github.io/snes-controller-uiapduino/n64/) |
-| Wii Classic Controller | [v2.2.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.2.0) | [Wii Classic (Japanese)](docs/getting-started-wii.md) | [Wii Classic tester](https://otitbridge.github.io/snes-controller-uiapduino/wii/) |
-| GameCube | [v2.4.0](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.4.0) | [GameCube (Japanese)](docs/getting-started-gamecube.md) | [GameCube tester](https://otitbridge.github.io/snes-controller-uiapduino/gamecube/) |
+| Famicom 1P and 2P | [v2.3.0 preview](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.3.0) | [Famicom (Japanese)](docs/getting-started-famicom.md) | [Famicom tester](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/famicom/) |
+| SNES / Super Famicom | [v2.1.0](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.1.0) | [SNES (Japanese)](docs/getting-started-sfc.md) | [SNES tester](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/sfc/) |
+| Nintendo 64 | [v2.1.0](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.1.0) | [N64 (Japanese)](docs/getting-started-n64.md) | [N64 tester](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/n64/) |
+| Wii Classic Controller | [v2.2.0](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.2.0) | [Wii Classic (Japanese)](docs/getting-started-wii.md) | [Wii Classic tester](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/wii/) |
+| GameCube | [v2.4.0](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v2.4.0) | [GameCube (Japanese)](docs/getting-started-gamecube.md) | [GameCube tester](https://otitbridge.github.io/retro-gamepad-ch32v003-uiapduino/gamecube/) |
 
 ### Controller-specific notes
 
@@ -33,4 +33,4 @@ To use a browser tester, connect the programmed board, open the matching page, a
 - [Development and hardware validation notes (Japanese)](docs/development/README.md)
 - [MIT license](LICENSE) and [third-party notices](releases/THIRD_PARTY_NOTICES.md)
 
-The [legacy v1.0.0 SNES USB keyboard release](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v1.0.0) is also available.
+The [legacy v1.0.0 SNES USB keyboard release](https://github.com/otitbridge/retro-gamepad-ch32v003-uiapduino/releases/tag/v1.0.0) is also available.
