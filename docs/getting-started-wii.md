@@ -6,12 +6,12 @@
 
 USBを抜いた状態で、コントローラーの4線を確認します。切断したケーブルを使う場合は、プラグ接点との導通や基板上の表示で信号を特定してください。芯線の色はケーブルによって異なります。
 
-| Wii側 | UIAPduino V1.4 |
+| Wii側 | UIAPduino基板上の表示 |
 | --- | --- |
 | 電源 | **3.3V** |
 | GND | GND |
-| SDA | D3（PC1） |
-| SCL | D4（PC2） |
+| SDA | 3 |
+| SCL | 4 |
 
 Wii側の電源とI²Cのプルアップ先は3.3Vです。USBを挿す前に電源・GNDの取り違えや短絡がないことを確認してください。[UIAPduino V1.4回路図](https://www.uiap.jp/doc/UIAPduino-Pro-Micro-CH32V003-V1dot4-sch.pdf)
 

@@ -4,17 +4,15 @@ UIAPduino V1.4を初期5V設定で使用し、SFC側も5Vで給電する構成�
 
 ## 接続表
 
-| SFC基板番号 | 線色 | 信号 | UIAPduinoの端子表示 | MCUポート／設定 | 方向 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 茶 | GND | GND | 共通GND | 共通 |
-| 2 | 赤 | DATA | 9 | PC7／`GPIO_PIN_9`、INPUT_PULLUP | SFC → UIAPduino |
-| 3 | 橙 | LATCH | 8 | PC6／`GPIO_PIN_8`、OUTPUT | UIAPduino → SFC |
-| 4 | 黄 | CLOCK | 7 | PC5／`GPIO_PIN_7`、OUTPUT | UIAPduino → SFC |
-| 5 | 白 | VCC | **5V電源端子** | USB由来の5V電源 | UIAPduino → SFC |
+| SFC基板番号 | 線色 | 信号 | UIAPduino基板上の表示 | 方向 |
+| --- | --- | --- | --- | --- |
+| 1 | 茶 | GND | GND | 共通 |
+| 2 | 赤 | DATA | 9 | SFC → UIAPduino |
+| 3 | 橙 | LATCH | 8 | UIAPduino → SFC |
+| 4 | 黄 | CLOCK | 7 | UIAPduino → SFC |
+| 5 | 白 | VCC | **5V** | UIAPduino → SFC |
 
-白線はGPIOの「5」ではなく、電源の「5V」へ接続します。PC5はUIAPduinoの表示「7」です。SFC基板の番号、UIAPduinoの表示番号、ICの物理ピン番号はそれぞれ異なります。左右の「7」「8」「9」は同じ信号へつながります。
-
-USB用のPC4／PD2／PD3／PD4と、SWIO用のPD1はこの配線に使いません。端子位置は [メーカーの配置図](https://www.uiap.jp/img/UIAPduino-Pro-Micro-CH32V003-V1dot4-Pinout-Diagram-s.avif) を参照してください。
+白線は電源の「5V」へ接続します。左右の「7」「8」「9」は、同じ番号同士が基板内部でつながっています。端子位置は[メーカーの配置図](https://www.uiap.jp/img/UIAPduino-Pro-Micro-CH32V003-V1dot4-Pinout-Diagram-s.avif)を参照してください。
 
 ## 通電前の確認
 

@@ -6,16 +6,16 @@
 
 USBを抜いて作業します。GC側の端子番号は、ゲームキューブ本体のソケットを正面から見た資料に従います。ケーブルの色は個体や延長ケーブルによって異なるため、通電前に導通で確認してください。
 
-| GC側の端子 | 信号 | UIAPduino V1.4 |
+| GC側の端子 | 信号 | UIAPduino基板上の表示 |
 | --- | --- | --- |
 | 1 | モーター用5 V | 未接続 |
-| 2 | Joybus DATA | D7（PC5） |
+| 2 | Joybus DATA | 7 |
 | 3・4 | GND | GND |
 | 5 | 未使用 | 未接続 |
-| 6 | ロジック電源 | 3.3 V出力端子 |
+| 6 | ロジック電源 | 3.3V |
 | 7 | シールド／GND | GND |
 
-DATAと3.3 Vの間に **1 kΩ** を入れます。SFC・ファミコン用ファームはD7をCLOCK出力にするため、その基板を流用する場合はGCをつなぐ前に書き込みます。
+DATAと3.3 Vの間に **1 kΩ** を入れます。SFC・ファミコン用ファームは基板の「7」をCLOCK出力にするため、その基板を流用する場合はGCをつなぐ前に書き込みます。
 
 [GC端子図](https://osak.jp/hardware/gc-control_ja.html#コネクタのピン配置)・[UIAPduino V1.4回路図](https://www.uiap.jp/doc/UIAPduino-Pro-Micro-CH32V003-V1dot4-sch.pdf)
 
