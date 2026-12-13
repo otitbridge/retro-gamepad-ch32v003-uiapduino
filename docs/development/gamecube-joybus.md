@@ -52,7 +52,10 @@ GCの12デジタル入力の押下・解放、メインスティックとCステ
 
 修正版の公開ページで、MacとiPhoneの両方でトリガーバーを含む動作に問題がないことを実機確認した。[公開入力テスター](https://otitbridge.github.io/snes-controller-uiapduino/gamecube/)
 
+## 配布
+
+実機確認済みのアナログトリガー比較版と同一のBINを v2.4.0 として配布する。[導入手順](../getting-started-gamecube.md)・[GitHub Releases](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.4.0)
+
 ## 残件
 
-- 配布用の通常版を準備した。公開前に配布候補のソースとZIPを確認する。[導入手順](../getting-started-gamecube.md)
 - 振動は保留。モーター用5 Vの給電条件を確認した後に振動出力とブラウザの試験ボタンを検討する。

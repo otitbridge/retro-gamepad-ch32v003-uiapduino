@@ -8,7 +8,7 @@ UIAPduino V1.4を使って、ファミコン（1P・2P）、SNES（スーパー�
 
 **ファミコン版 v2.3.0（プレビュー）** は、1P・2Pそれぞれの初回導入用・更新用BINを用意しています。初回は基板のRESETを使います。更新操作は1PがA＋B＋START、2PがA＋Bで、1Pの更新操作は実機確認待ちです。[ファミコン版の配布ページ](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.3.0)・[ファミコン版の配線と導入](docs/getting-started-famicom.md)
 
-**ゲームキューブ版**は、両スティック、L・Rのアナログ入力、A＋B＋STARTでのUSB更新に対応します。配布準備中です。[配線と導入](docs/getting-started-gamecube.md)
+**ゲームキューブ版 v2.4.0** は、両スティック、L・Rのアナログ入力、A＋B＋STARTでのUSB更新に対応します。[ゲームキューブ版の配布ページ](https://github.com/otitbridge/snes-controller-uiapduino/releases/tag/v2.4.0)・[配線と導入](docs/getting-started-gamecube.md)
 
 ## コントローラーの入力をブラウザで確認する
 
