@@ -5,7 +5,7 @@
 ## ファミコン版の未実施事項
 
 - [x] ファミコン1P・2P専用のブラウザ入力テスターを実装した。1Pの8入力、2Pの6入力とマイク（L3）の状態を表示し、2台接続時は確認する機器を選べる。[テスターのソース](../../_site/famicom/index.html)
-- [ ] GitHub Pagesの `/famicom/` に公開し、iPhoneのSafariで1P・2Pの認識、ボタンの押下と解放、2Pマイクの反応を実機で確認する。実機確認後にREADMEから案内する。
+- [x] GitHub Pagesの `/famicom/` に公開し、iPhoneのSafariで実機動作に問題がないことを確認した。トップのREADMEに公開ページへのリンクを追加した。
 - [ ] 1Pを再配線した後、A＋B＋STARTで更新待機に入り、ファームを書き換えられるか確認する。
 - [ ] Nestopia UEでのゲーム内マイク動作。試験用ROMが手元にないため保留。[2Pのマイク入力試験](famicom-mic-probe.md)
 

@@ -16,7 +16,7 @@ SFC版では赤いAを押して離すと、図で押下と解放を確認でき�
 
 Wiiクラシック版では、左右スティックと14入力を確認できます。[Wii入力テスト](https://otitbridge.github.io/snes-controller-uiapduino/wii/)・[Wii版の導入と更新](docs/getting-started-wii.md)
 
-ファミコン版の入力は、MacのUSBゲームパッド入力とiPhoneのDeltaで確認しました。ファミコン専用のブラウザテストページは未公開です。
+ファミコン版では、1P・2Pのボタン入力と2Pのマイクの反応を確認できます。iPhoneのSafariで動作確認済みです。[ファミコン入力テストを開く](https://otitbridge.github.io/snes-controller-uiapduino/famicom/)
 
 ## 実機で確認したこと
 
